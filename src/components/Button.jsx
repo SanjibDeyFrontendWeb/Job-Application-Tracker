@@ -4,6 +4,7 @@ const variants = {
   primary: 'bg-indigo-600 text-white hover:bg-indigo-700',
   secondary:
     'border border-slate-300 bg-white hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800',
+  light: 'bg-white text-indigo-700 hover:bg-indigo-50',
   ghost: 'hover:bg-slate-100 dark:hover:bg-slate-800',
   danger: 'bg-red-600 text-white hover:bg-red-700',
 }
