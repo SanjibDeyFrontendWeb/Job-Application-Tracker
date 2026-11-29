@@ -8,10 +8,11 @@ All personal data stays in the browser (localStorage). There is no backend.
 
 ## Features
 
-- Public home page with the latest remote jobs
+- Public home page with searchable remote jobs
 - Fake login (name only) with protected routes
 - Add, edit and delete applications, with confirm-before-delete
 - Change status straight from the card
+- Dashboard stages and status badges link to the filtered list (`/applications?status=Offer`)
 - Search by company, filter by status, sort by applied date
 - Detail page with a dated notes timeline
 - Dashboard: counts per status, upcoming interviews, response rate
@@ -32,7 +33,7 @@ All personal data stays in the browser (localStorage). There is no backend.
 
 ## Tech stack
 
-React 19, Vite, React Router, Context API, Tailwind CSS. No state library and no component library: the UI components are hand-built.
+React 19, Vite, React Router, Context API, Tailwind CSS, Instrument Sans (self-hosted). No state library and no component library: the UI components are hand-built.
 
 ## Routes
 
@@ -58,20 +59,20 @@ BrowserRouter
             └─ Layout
                ├─ Navbar ─ Button
                └─ <Outlet />
-                  ├─ Home ─ Card, JobGrid
+                  ├─ Home ─ Card, SearchInput, JobList
                   ├─ Login ─ Card, FormInput, Button
                   └─ ProtectedRoute
-                     ├─ Dashboard ─ PageHeader, StatBox, Card, EmptyState
+                     ├─ Dashboard ─ PageHeader, StatBox, Card, Badge, EmptyState
                      ├─ Applications
-                     │  ├─ FilterBar ─ FormInput
+                     │  ├─ FilterBar ─ SearchInput
                      │  ├─ ApplicationCard ─ Card, CompanyAvatar, Badge, StatusSelect, Button
                      │  ├─ EmptyState
                      │  └─ ConfirmDialog ─ Modal
                      ├─ ApplicationEditor ─ ApplicationForm ─ FormInput, Button
                      ├─ ApplicationDetail ─ Badge, StatusSelect, NotesTimeline, ConfirmDialog
-                     └─ ExploreJobs ─ FormInput, JobGrid
+                     └─ ExploreJobs ─ SearchInput, FormInput, JobList
 
-JobGrid ─ JobCard (Card, CompanyAvatar), Skeleton, EmptyState
+JobList ─ JobCard (CompanyAvatar), SaveJobButton, Skeleton, EmptyState
 ```
 
 ## State: what lives where and why
@@ -81,7 +82,8 @@ JobGrid ─ JobCard (Card, CompanyAvatar), Skeleton, EmptyState
 | Applications | `ApplicationsProvider` (Context) | Dashboard, list, detail, editor and Explore all need it |
 | Logged-in name | `AuthProvider` (Context) | The navbar and protected routes need it |
 | Theme | `ThemeProvider` (Context) | Used by the layout, saved between visits |
-| Filters and sort | `Applications` page | **Lifted up:** `FilterBar` changes them, the card list reads them |
+| Search and sort | `Applications` page | **Lifted up:** `FilterBar` changes them, the list reads them |
+| Status filter | The URL (`?status=`) | The dashboard and badges can link straight to a filtered list |
 | Form inputs | `ApplicationForm`, `NotesTimeline`, `Login` | Nobody else needs half-typed text |
 | Delete dialog | `Applications`, `ApplicationDetail` | Only that page uses it |
 
