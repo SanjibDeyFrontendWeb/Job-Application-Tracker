@@ -4,24 +4,51 @@
 /* Dark mode follows the "dark" class on <html>, set by ThemeProvider */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Design tokens: mulberry for the brand, apricot for accents, warm neutrals */
+/* Design tokens, taken from the "Rotorua" palette: thermal teal, mineral
+   orange, sulfur chartreuse and obsidian ink */
 @theme {
   --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
 
-  --color-brand-50: #fbf1f7;
-  --color-brand-100: #f4dceb;
-  --color-brand-300: #e09ac4;
-  --color-brand-500: #a8437e;
-  --color-brand-600: #8a2f66;
-  --color-brand-700: #6d2451;
-  --color-brand-900: #3b1030;
+  --color-brand-50: #e9f8f4;
+  --color-brand-100: #c9efe6;
+  --color-brand-300: #5fd6c0;
+  --color-brand-500: #179c86;
+  --color-brand-600: #137568;
+  --color-brand-700: #0f6156;
+  --color-brand-900: #083a33;
 
-  --color-accent-100: #ffeadb;
-  --color-accent-300: #ffbf94;
-  --color-accent-500: #f57c33;
-  --color-accent-700: #b4500f;
+  --color-accent-100: #ffe8d6;
+  --color-accent-300: #ffb07a;
+  --color-accent-500: #fd7c2e;
+  --color-accent-700: #a8460b;
 
-  --color-paper: #fcf9f6;
+  --color-lime-300: #eaf366;
+  --color-lime-400: #d9e51c;
+
+  --color-ink: #25262a;
+  --color-paper: #fafbf4;
+
+  /* Extra pops of colour for category and feature cards */
+  --color-cobalt: #0047ab;
+  --color-carnation: #c41e3a;
+  --color-acai: #4b0082;
+  --color-macaw: #ffd700;
+
+  --animate-rise: rise 0.7s ease-out both;
+  --animate-marquee: marquee 30s linear infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 :root {

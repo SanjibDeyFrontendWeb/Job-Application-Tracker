@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { statusDot, statusPath } from '../utils/statusStyles.js'
+import { statusDot, statusPath, statusTint } from '../utils/statusStyles.js'
 
 // One stage of the pipeline. The whole box is a link to that filtered list.
 export default function StatBox({ status, value }) {
@@ -7,7 +7,7 @@ export default function StatBox({ status, value }) {
     <Link
       to={statusPath(status)}
       aria-label={`${value} ${status}: show these applications`}
-      className="group block bg-white p-4 transition-colors hover:bg-brand-50 dark:bg-stone-900 dark:hover:bg-stone-800"
+      className={`group block p-4 transition duration-200 hover:brightness-95 dark:hover:brightness-125 ${statusTint[status]}`}
     >
       <span className="flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400">
         <span className={`size-2 rounded-full ${statusDot[status]}`} />

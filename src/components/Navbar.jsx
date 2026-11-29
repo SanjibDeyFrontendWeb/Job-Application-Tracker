@@ -13,13 +13,14 @@ const privateLinks = [
 function linkClass({ isActive }) {
   const base = 'border-b-2 px-1 py-3 text-sm font-medium whitespace-nowrap transition-colors'
   return isActive
-    ? `${base} border-brand-600 text-stone-900 dark:border-brand-300 dark:text-white`
+    ? `${base} border-accent-500 text-stone-900 dark:border-lime-400 dark:text-white`
     : `${base} border-transparent text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white`
 }
 
 export default function Navbar({ userName, onLogout, theme, onToggleTheme }) {
   return (
     <header className="sticky top-0 z-10 border-b border-stone-200 bg-paper/90 backdrop-blur dark:border-stone-800 dark:bg-stone-950/95">
+      <div aria-hidden="true" className="h-1 bg-linear-to-r from-lime-400 via-accent-500 to-brand-600" />
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 px-4">
         <Link to="/" aria-label="Job Tracker home" className="py-3">
           <Logo />

@@ -2,8 +2,10 @@ import { Link } from 'react-router'
 
 const variants = {
   primary:
-    'bg-brand-700 text-white shadow-sm hover:bg-brand-600 hover:shadow-md dark:bg-brand-300 dark:text-brand-900 dark:hover:bg-brand-100',
-  accent: 'bg-accent-500 text-stone-950 shadow-sm hover:bg-accent-300 hover:shadow-md',
+    'bg-brand-600 text-white shadow-sm hover:bg-brand-700 hover:shadow-lg hover:shadow-brand-600/30 dark:bg-brand-300 dark:text-brand-900 dark:hover:bg-brand-100',
+  lime: 'bg-lime-400 text-ink hover:bg-lime-300 hover:shadow-lg hover:shadow-lime-400/30',
+  glass: 'border border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white hover:text-ink',
+  accent: 'bg-accent-500 text-ink shadow-sm hover:bg-accent-300 hover:shadow-lg hover:shadow-accent-500/30',
   secondary:
     'border border-stone-300 bg-white text-stone-900 hover:border-brand-500 hover:text-brand-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:hover:text-brand-300',
   ghost:
