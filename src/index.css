@@ -4,29 +4,43 @@
 /* Dark mode follows the "dark" class on <html>, set by ThemeProvider */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Design tokens: one brand colour, warm neutrals (Tailwind's "stone") */
+/* Design tokens: mulberry for the brand, apricot for accents, warm neutrals */
 @theme {
   --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
 
-  --color-brand-50: #eef6f3;
-  --color-brand-100: #d6eae3;
-  --color-brand-300: #86bfac;
-  --color-brand-500: #2c8a72;
-  --color-brand-600: #1f705c;
-  --color-brand-700: #195a4a;
-  --color-brand-900: #10362d;
+  --color-brand-50: #fbf1f7;
+  --color-brand-100: #f4dceb;
+  --color-brand-300: #e09ac4;
+  --color-brand-500: #a8437e;
+  --color-brand-600: #8a2f66;
+  --color-brand-700: #6d2451;
+  --color-brand-900: #3b1030;
+
+  --color-accent-100: #ffeadb;
+  --color-accent-300: #ffbf94;
+  --color-accent-500: #f57c33;
+  --color-accent-700: #b4500f;
+
+  --color-paper: #fcf9f6;
 }
 
 :root {
   color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 :root.dark {
   color-scheme: dark;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
 body {
-  @apply bg-stone-50 text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
+  @apply bg-paper text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
 }
 
 h1,
@@ -41,6 +55,7 @@ h2 {
 }
 
 button:not(:disabled),
-select {
+select,
+summary {
   cursor: pointer;
 }

@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router'
 import Button from './Button.jsx'
 import Icon from './Icon.jsx'
+import Logo from './Logo.jsx'
 
 const privateLinks = [
   { to: '/', label: 'Home' },
@@ -18,13 +19,10 @@ function linkClass({ isActive }) {
 
 export default function Navbar({ userName, onLogout, theme, onToggleTheme }) {
   return (
-    <header className="sticky top-0 z-10 border-b border-stone-200 bg-stone-50/95 backdrop-blur dark:border-stone-800 dark:bg-stone-950/95">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-8 px-4">
-        <Link to="/" className="flex items-center gap-2 py-3 font-semibold">
-          <span className="grid size-7 place-items-center rounded-md bg-brand-700 text-white">
-            <Icon name="check" />
-          </span>
-          Job Tracker
+    <header className="sticky top-0 z-10 border-b border-stone-200 bg-paper/90 backdrop-blur dark:border-stone-800 dark:bg-stone-950/95">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 px-4">
+        <Link to="/" aria-label="Job Tracker home" className="py-3">
+          <Logo />
         </Link>
 
         {/* On small screens the links drop to their own row */}
