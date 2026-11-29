@@ -8,7 +8,7 @@ All personal data stays in the browser (localStorage). There is no backend.
 
 ## Features
 
-- Public home page with searchable remote jobs
+- Public home page: job search, categories, latest openings, how it works, features and FAQ, with scroll and hover effects
 - Fake login (name only) with protected routes
 - Add, edit and delete applications, with confirm-before-delete
 - Change status straight from the card
@@ -16,20 +16,21 @@ All personal data stays in the browser (localStorage). There is no backend.
 - Search by company, filter by status, sort by applied date
 - Detail page with a dated notes timeline
 - Dashboard: counts per status, upcoming interviews, response rate
-- Explore Jobs: live [Remotive](https://remotive.com) listings with "Save to tracker", loading skeletons and error retry
+- Explore Jobs: 300+ live remote listings from [Jobicy](https://jobicy.com), [Remote OK](https://remoteok.com) and [Remotive](https://remotive.com), with "Save", loading skeletons and error retry
+- Job filters: search, category, type, experience, region, date posted, salary listed and sorting
 - Dark mode, empty states, mobile and desktop layouts
 
 ## Screenshots
 
-| Home | Dashboard |
-|---|---|
-| ![Home page](docs/screenshots/home.jpg) | ![Dashboard](docs/screenshots/dashboard.jpg) |
+![Home page](docs/screenshots/home.jpg)
 
-| Applications | Application detail |
-|---|---|
-| ![Applications](docs/screenshots/applications.jpg) | ![Detail with timeline](docs/screenshots/detail.jpg) |
+![Home page sections](docs/screenshots/home-sections.jpg)
 
-![Explore Jobs](docs/screenshots/explore.jpg)
+![Explore Jobs with filters](docs/screenshots/explore.jpg)
+
+| Dashboard | Applications |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.jpg) | ![Applications](docs/screenshots/applications.jpg) |
 
 ## Tech stack
 
@@ -57,9 +58,10 @@ BrowserRouter
       └─ ApplicationsProvider
          └─ App
             └─ Layout
-               ├─ Navbar ─ Button
+               ├─ Navbar ─ Logo, Button
+               ├─ Footer ─ Logo
                └─ <Outlet />
-                  ├─ Home ─ Card, SearchInput, JobList
+                  ├─ Home ─ Hero, Categories, JobList, HowItWorks, Features, Faq, CallToAction (Reveal, Card)
                   ├─ Login ─ Card, FormInput, Button
                   └─ ProtectedRoute
                      ├─ Dashboard ─ PageHeader, StatBox, Card, Badge, EmptyState
@@ -70,7 +72,7 @@ BrowserRouter
                      │  └─ ConfirmDialog ─ Modal
                      ├─ ApplicationEditor ─ ApplicationForm ─ FormInput, Button
                      ├─ ApplicationDetail ─ Badge, StatusSelect, NotesTimeline, ConfirmDialog
-                     └─ ExploreJobs ─ SearchInput, FormInput, JobList
+                     └─ ExploreJobs ─ JobFilters (SearchInput, FormInput), JobList
 
 JobList ─ JobCard (CompanyAvatar), SaveJobButton, Skeleton, EmptyState
 ```
@@ -90,7 +92,7 @@ JobList ─ JobCard (CompanyAvatar), SaveJobButton, Skeleton, EmptyState
 ### Custom hooks
 
 - `useLocalStorage`: `useState` that survives a refresh
-- `useJobs`: loading, error and retry for the listings, with a 6-hour cache and request cancelling
+- `useJobs`: loading, error and retry for the three job feeds, with a 6-hour cache and request cancelling
 - `useApplications`, `useAuth`, `useTheme`: safe access to each context
 
 ### Response rate
@@ -108,5 +110,7 @@ Other commands: `npm run build`, `npm run lint`.
 
 ## Notes
 
-- Job data comes from the Remotive API and links back to Remotive. Remotive asks for only a few requests a day, so results are cached for 6 hours.
+- Job data comes from the free feeds of Jobicy, Remote OK and Remotive. Each card links back to its source, as their terms ask. Results are cached for 6 hours.
+- Category, experience and region are worked out from each listing's text, so a few may be grouped wrongly.
+- Photos are from [Unsplash](https://unsplash.com/license).
 - Data is per browser. Clearing site data removes it.
