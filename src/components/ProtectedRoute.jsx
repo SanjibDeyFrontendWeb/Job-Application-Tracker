@@ -7,7 +7,7 @@ export default function ProtectedRoute() {
 
   if (!user) {
     // Remember where the visitor was going, so login can send them back
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
   }
 
   return <Outlet />

@@ -13,13 +13,16 @@ export function useJobs() {
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    // Remotive asks for only a few requests a day, so use the cache if we can
-    if (readJobCache()?.isFresh) return
+    // These free APIs ask for few requests, so use the cache if we can
+    if (attempt === 0 && readJobCache()?.isFresh) return // "Try again" always fetches
 
     const controller = new AbortController()
 
     fetchJobs(controller.signal)
-      .then((jobs) => setState({ jobs, loading: false, error: '' }))
+      .then(({ jobs, failed }) => {
+        const error = failed.length ? `Could not reach ${failed.join(' and ')}. Showing the rest.` : ''
+        setState({ jobs, loading: false, error })
+      })
       .catch((error) => {
         if (error.name === 'AbortError') return // the page was closed
         setState({
