@@ -1,42 +1,34 @@
-import Card from './Card.jsx'
 import CompanyAvatar from './CompanyAvatar.jsx'
+import Icon from './Icon.jsx'
 
-// `action` is whatever button the page wants under the job
+// One listing as a row. `action` is whatever button the page wants beside it.
 export default function JobCard({ job, action }) {
-  const details = [job.location, job.type, job.salary].filter(Boolean)
+  const details = [job.company, job.location, job.type, job.salary].filter(Boolean)
 
   return (
-    <Card as="article" className="flex h-full flex-col">
-      <div className="flex gap-3">
+    <article className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+      <div className="flex min-w-0 flex-1 gap-3">
         <CompanyAvatar name={job.company} logo={job.logo} />
         <div className="min-w-0">
-          <h3 className="line-clamp-2 font-semibold">{job.title}</h3>
-          <p className="truncate text-sm text-slate-500 dark:text-slate-400">{job.company}</p>
+          <h3 className="font-semibold break-words">{job.title}</h3>
+          <p className="text-sm text-stone-500 capitalize dark:text-stone-400">
+            {details.join(' · ')}
+          </p>
         </div>
       </div>
 
-      <ul className="mt-4 flex flex-wrap gap-2 text-xs">
-        {details.map((detail) => (
-          <li
-            key={detail}
-            className="max-w-full truncate rounded-full bg-slate-100 px-2.5 py-1 capitalize dark:bg-slate-800"
-          >
-            {detail}
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+      <div className="flex shrink-0 items-center justify-end gap-2">
         <a
           href={job.url}
           target="_blank"
           rel="noreferrer"
-          className="text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+          aria-label={`View ${job.title} on Remotive`}
+          className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-brand-700 hover:underline dark:text-brand-300"
         >
-          View on Remotive ↗
+          View <Icon name="external" />
         </a>
         {action}
       </div>
-    </Card>
+    </article>
   )
 }

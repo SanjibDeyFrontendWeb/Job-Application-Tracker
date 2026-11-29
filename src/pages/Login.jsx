@@ -26,27 +26,29 @@ export default function Login() {
   }
 
   return (
-    <Card className="mx-auto mt-8 max-w-sm">
-      <h1 className="text-2xl font-bold">Welcome</h1>
-      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-        Enter your name to open your tracker. No password needed.
+    <div className="mx-auto mt-10 max-w-sm">
+      <h1 className="text-3xl font-semibold">Open your tracker</h1>
+      <p className="mt-2 text-stone-500 dark:text-stone-400">
+        Tell us what to call you. There is no password and nothing is sent anywhere.
       </p>
-      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-        <FormInput
-          label="Name"
-          value={name}
-          error={error}
-          autoComplete="off"
-          maxLength={40}
-          onChange={(event) => {
-            setName(event.target.value)
-            setError('')
-          }}
-        />
-        <Button type="submit" className="w-full">
-          Continue
-        </Button>
-      </form>
-    </Card>
+      <Card className="mt-6 p-5">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+          <FormInput
+            label="Your name"
+            value={name}
+            error={error}
+            autoComplete="off"
+            maxLength={40}
+            onChange={(event) => {
+              setName(event.target.value)
+              setError('')
+            }}
+          />
+          <Button type="submit" className="w-full">
+            Continue
+          </Button>
+        </form>
+      </Card>
+    </div>
   )
 }
