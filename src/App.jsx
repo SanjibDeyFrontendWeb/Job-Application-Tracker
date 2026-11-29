@@ -6,25 +6,30 @@ import ApplicationForm from './pages/ApplicationForm.jsx'
 import Applications from './pages/Applications.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import ExploreJobs from './pages/ExploreJobs.jsx'
+import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
+      {/* One shared layout for every page */}
+      <Route element={<Layout />}>
+        {/* Public */}
+        <Route index element={<Home />} />
+        <Route path="login" element={<Login />} />
 
-      {/* Everything below needs a logged-in user and shares one Layout */}
-      <Route element={<ProtectedRoute />}>
-        <Route element={<Layout />}>
-          <Route index element={<Dashboard />} />
+        {/* Needs a logged-in user */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="dashboard" element={<Dashboard />} />
           <Route path="applications" element={<Applications />} />
           <Route path="applications/new" element={<ApplicationForm />} />
           <Route path="applications/:id" element={<ApplicationDetail />} />
           <Route path="applications/:id/edit" element={<ApplicationForm />} />
           <Route path="explore" element={<ExploreJobs />} />
-          <Route path="*" element={<NotFound />} />
         </Route>
+
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   )
