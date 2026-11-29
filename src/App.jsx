@@ -2,7 +2,7 @@ import { Route, Routes } from 'react-router'
 import Layout from './components/Layout.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import ApplicationDetail from './pages/ApplicationDetail.jsx'
-import ApplicationForm from './pages/ApplicationForm.jsx'
+import ApplicationEditor from './pages/ApplicationEditor.jsx'
 import Applications from './pages/Applications.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import ExploreJobs from './pages/ExploreJobs.jsx'
@@ -23,9 +23,9 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="applications" element={<Applications />} />
-          <Route path="applications/new" element={<ApplicationForm />} />
+          <Route path="applications/new" element={<ApplicationEditor />} />
           <Route path="applications/:id" element={<ApplicationDetail />} />
-          <Route path="applications/:id/edit" element={<ApplicationForm />} />
+          <Route path="applications/:id/edit" element={<ApplicationEditor />} />
           <Route path="explore" element={<ExploreJobs />} />
         </Route>
 
