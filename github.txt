@@ -16,3 +16,4 @@ git push -u origin main
 ======================================================
 **marks this one folder as trusted.**
 git config --global --add safe.directory 'D:/Practice Projects/WsCubeTech/Milestone Project/Milestone 3 Project/Job-Application-Tracker'
+========================================================
