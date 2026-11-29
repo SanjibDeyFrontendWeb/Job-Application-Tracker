@@ -1,12 +1,10 @@
-import { Link } from 'react-router'
+import Button from '../components/Button.jsx'
+import EmptyState from '../components/EmptyState.jsx'
 
 export default function NotFound() {
   return (
-    <>
-      <h1 className="text-2xl font-bold">Page not found</h1>
-      <Link to="/" className="mt-2 inline-block text-indigo-600 underline">
-        Back to Dashboard
-      </Link>
-    </>
+    <EmptyState icon="🧭" title="Page not found" message="That address does not exist.">
+      <Button to="/">Back to home</Button>
+    </EmptyState>
   )
 }
