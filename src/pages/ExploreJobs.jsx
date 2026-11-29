@@ -1,53 +1,86 @@
 import { useMemo, useState } from 'react'
-import FormInput from '../components/FormInput.jsx'
+import { useSearchParams } from 'react-router'
+import Button from '../components/Button.jsx'
+import JobFilters from '../components/JobFilters.jsx'
 import JobList from '../components/JobList.jsx'
 import PageHeader from '../components/PageHeader.jsx'
-import SearchInput from '../components/SearchInput.jsx'
 import { useJobs } from '../hooks/useJobs.js'
-import { filterJobs } from '../utils/filterJobs.js'
+import { filterJobs, noJobFilters } from '../utils/filterJobs.js'
+
+const PAGE = 60
 
 export default function ExploreJobs() {
   const { jobs, loading, error, retry } = useJobs()
-  const [query, setQuery] = useState('')
-  const [category, setCategory] = useState('All')
+  const [params, setParams] = useSearchParams()
+  const [limit, setLimit] = useState(PAGE)
 
-  const categories = useMemo(() => [...new Set(jobs.map((job) => job.category))].sort(), [jobs])
-  const matches = filterJobs(jobs, query, category)
+  // Filters live in the URL, so a filtered view can be bookmarked or linked to
+  const filters = useMemo(() => ({ ...noJobFilters, ...Object.fromEntries(params) }), [params])
+
+  // Hundreds of jobs: filter again only when the jobs or the filters change
+  const matches = useMemo(() => filterJobs(jobs, filters), [jobs, filters])
+
+  const categoryCounts = useMemo(() => {
+    const counts = {}
+    for (const job of jobs) counts[job.category] = (counts[job.category] ?? 0) + 1
+    return counts
+  }, [jobs])
+
+  function changeFilter(key, value) {
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current)
+        if (value && value !== noJobFilters[key]) next.set(key, value)
+        else next.delete(key)
+        return next
+      },
+      { replace: true },
+    )
+    setLimit(PAGE)
+  }
+
+  function clearFilters() {
+    setParams({}, { replace: true })
+    setLimit(PAGE)
+  }
+
+  const shown = matches.slice(0, limit)
 
   return (
     <>
       <PageHeader
-        title="Explore jobs"
-        subtitle="Remote openings from Remotive. Save one and it appears in your applications."
+        title="Explore remote jobs"
+        subtitle="Live openings from Jobicy, Remote OK and Remotive. Save one to start tracking it."
       />
 
-      <div className="mb-3 grid grid-cols-1 items-end gap-3 sm:grid-cols-[1fr_16rem]">
-        <SearchInput
-          label="Search jobs"
-          placeholder="Search title, company or place"
-          value={query}
-          onChange={setQuery}
-        />
-        <FormInput
-          label="Category"
-          as="select"
-          value={category}
-          onChange={(event) => setCategory(event.target.value)}
-        >
-          <option value="All">All categories</option>
-          {categories.map((name) => (
-            <option key={name}>{name}</option>
-          ))}
-        </FormInput>
-      </div>
+      <JobFilters
+        filters={filters}
+        categoryCounts={categoryCounts}
+        onChange={changeFilter}
+        onClear={clearFilters}
+      />
 
       {!loading && (
-        <p aria-live="polite" className="mb-3 text-sm text-stone-500 dark:text-stone-400">
-          {matches.length} of {jobs.length} openings
+        <p aria-live="polite" className="my-4 text-sm text-stone-500 dark:text-stone-400">
+          <strong className="text-stone-900 dark:text-white">{matches.length}</strong> jobs found
+          {matches.length > shown.length && `, showing ${shown.length}`}
         </p>
       )}
 
-      <JobList jobs={matches} loading={loading} error={error} onRetry={retry} />
+      <div className={loading ? 'mt-4' : ''}>
+        <JobList jobs={shown} loading={loading} error={error} onRetry={retry} />
+      </div>
+
+      {matches.length > shown.length && (
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button size="lg" onClick={() => setLimit((count) => count + PAGE)}>
+            Load more jobs
+          </Button>
+          <Button variant="secondary" size="lg" onClick={() => setLimit(matches.length)}>
+            Show all {matches.length}
+          </Button>
+        </div>
+      )}
     </>
   )
 }

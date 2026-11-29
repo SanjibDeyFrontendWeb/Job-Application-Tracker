@@ -8,12 +8,13 @@ import Icon from './Icon.jsx'
 export default function SaveJobButton({ job }) {
   const { user } = useAuth()
   const { applications, addApplication } = useApplications()
-  const saved = applications.find((item) => item.sourceId === job.id)
+  // The link also matches jobs saved before the app had several sources
+  const saved = applications.find((item) => item.sourceId === job.id || item.jobUrl === job.url)
 
   if (!user) {
     return (
       <Button to="/login" variant="secondary" size="sm">
-        Log in to save
+        <Icon name="bookmark" /> Log in to save
       </Button>
     )
   }
@@ -33,7 +34,7 @@ export default function SaveJobButton({ job }) {
       company: job.company,
       role: job.title,
       jobUrl: job.url,
-      notes: [`Location: ${job.location}`, job.salary && `Listed salary: ${job.salary}`, 'Source: Remotive']
+      notes: [`Location: ${job.location}`, job.salary && `Listed salary: ${job.salary}`, `Source: ${job.source}`]
         .filter(Boolean)
         .join('\n'),
       sourceId: job.id, // stops the same listing being saved twice
@@ -41,8 +42,8 @@ export default function SaveJobButton({ job }) {
   }
 
   return (
-    <Button variant="secondary" size="sm" onClick={save}>
-      Save
+    <Button size="sm" onClick={save}>
+      <Icon name="bookmark" /> Save
     </Button>
   )
 }

@@ -1,44 +1,36 @@
-const API_URL = 'https://remotive.com/api/remote-jobs'
-const CACHE_KEY = 'job-tracker:jobs'
-const CACHE_HOURS = 6
+import { sources } from './jobSources.js'
+
+const CACHE_KEY = 'job-tracker:jobs-v2'
+const FRESH_FOR = 6 * 60 * 60 * 1000 // 6 hours
+const RETRY_AFTER = 30 * 60 * 1000 // when a source failed, try again sooner
 
 export function readJobCache() {
   try {
     const cache = JSON.parse(localStorage.getItem(CACHE_KEY))
     if (!Array.isArray(cache?.jobs)) return null
-    const isFresh = Date.now() - cache.savedAt < CACHE_HOURS * 60 * 60 * 1000
-    return { jobs: cache.jobs, isFresh }
+    return { jobs: cache.jobs, isFresh: Date.now() < cache.expiresAt }
   } catch {
     return null
   }
 }
 
-// Keep only the fields the app shows. The HTML description is left out on purpose.
-function toJob(raw) {
-  return {
-    id: raw.id,
-    title: raw.title.trim(),
-    company: raw.company_name.trim(),
-    logo: raw.company_logo,
-    category: raw.category,
-    type: (raw.job_type || '').replaceAll('_', ' '),
-    location: raw.candidate_required_location || 'Remote',
-    salary: raw.salary || '',
-    url: raw.url,
-  }
-}
-
+// Asks every source at once. One failing source does not hide the others.
 export async function fetchJobs(signal) {
-  const response = await fetch(API_URL, { signal })
-  if (!response.ok) throw new Error(`Request failed with status ${response.status}`)
+  const results = await Promise.allSettled(sources.map((source) => source.load(signal)))
+  if (signal.aborted) throw new DOMException('Aborted', 'AbortError')
 
-  const data = await response.json()
-  const jobs = data.jobs.map(toJob)
+  const jobs = results
+    .flatMap((result) => (result.status === 'fulfilled' ? result.value : []))
+    .sort((a, b) => b.postedAt - a.postedAt)
+  const failed = sources.filter((_, i) => results[i].status === 'rejected').map((s) => s.name)
+  if (jobs.length === 0) throw new Error('No job source answered')
 
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), jobs }))
+    const expiresAt = Date.now() + (failed.length ? RETRY_AFTER : FRESH_FOR)
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ expiresAt, jobs }))
+    localStorage.removeItem('job-tracker:jobs') // cache from an older version
   } catch {
     // No room to cache: still return the jobs
   }
-  return jobs
+  return { jobs, failed }
 }
