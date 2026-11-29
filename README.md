@@ -8,7 +8,7 @@ All personal data stays in the browser (localStorage). There is no backend.
 
 ## Features
 
-- Public home page: job search, categories, latest openings, how it works, features and FAQ, with scroll and hover effects
+- Public home page: full-screen photo slider with job search and live job counts, categories, latest openings, how it works, features and FAQ, with scroll and hover effects
 - Fake login (name only) with protected routes
 - Add, edit and delete applications, with confirm-before-delete
 - Change status straight from the card
@@ -28,9 +28,9 @@ All personal data stays in the browser (localStorage). There is no backend.
 
 ![Explore Jobs with filters](docs/screenshots/explore.jpg)
 
-| Dashboard | Applications |
-|---|---|
-| ![Dashboard](docs/screenshots/dashboard.jpg) | ![Applications](docs/screenshots/applications.jpg) |
+![Dashboard](docs/screenshots/dashboard.jpg)
+
+![Footer](docs/screenshots/footer.jpg)
 
 ## Tech stack
 
@@ -61,7 +61,7 @@ BrowserRouter
                ├─ Navbar ─ Logo, Button
                ├─ Footer ─ Logo
                └─ <Outlet />
-                  ├─ Home ─ Hero, Categories, JobList, HowItWorks, Features, Faq, CallToAction (Reveal, Card)
+                  ├─ Home ─ HeroSlider (HeroStats ─ CountUp), Categories, JobList, HowItWorks, Features, Faq, CallToAction (Reveal, Card)
                   ├─ Login ─ Card, FormInput, Button
                   └─ ProtectedRoute
                      ├─ Dashboard ─ PageHeader, StatBox, Card, Badge, EmptyState
