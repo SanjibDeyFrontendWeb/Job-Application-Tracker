@@ -8,8 +8,9 @@ export default function JobCard({ job, action }) {
   return (
     <Card
       as="article"
-      className="group flex h-full flex-col p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg hover:shadow-brand-900/5 motion-reduce:hover:translate-y-0 dark:hover:border-brand-500"
+      className="group relative flex h-full flex-col overflow-hidden p-5 text-stone-900 dark:text-stone-100 transition duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg hover:shadow-brand-900/5 motion-reduce:hover:translate-y-0 dark:hover:border-brand-500"
     >
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 origin-left scale-x-0 bg-linear-to-r from-lime-400 via-accent-500 to-brand-600 transition-transform duration-500 group-hover:scale-x-100" />
       <div className="flex items-start gap-3">
         <CompanyAvatar name={job.company} logo={job.logo} />
         <div className="min-w-0 flex-1">

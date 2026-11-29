@@ -25,6 +25,9 @@ const paths = {
   bell: 'M6 16v-5a6 6 0 0112 0v5l2 2H4l2-2zM10 21h4',
   note: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
   bookmark: 'M7 4h10v17l-5-4-5 4z',
+  play: 'M8 5l11 7-11 7z',
+  pause: 'M8 5v14M16 5v14',
+  up: 'M12 19V5M6 11l6-6 6 6',
 }
 
 export default function Icon({ name, className = 'size-4' }) {
