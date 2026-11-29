@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentation and Q&amp;A · Job Tracker explained</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  /* Plain CSS, so the pages stay readable without internet */
+  body { font-family: system-ui, "Segoe UI", sans-serif; line-height: 1.65; }
+  code { font-family: Consolas, ui-monospace, monospace; font-size: .9em; background: #eef6f4; color: #0f4f46; padding: .05em .3em; border-radius: 4px; }
+  .code { background: #0f172a; color: #e2e8f0; font-family: Consolas, ui-monospace, monospace; font-size: 12.5px; line-height: 1.6; padding: .75rem .5rem; overflow-x: auto; }
+  .row { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); }
+  .num { color: #64748b; text-align: right; padding-right: .75rem; user-select: none; }
+  .txt { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: .92rem; }
+  th, td { border: 1px solid #e2e8f0; padding: .55rem .7rem; text-align: left; vertical-align: top; }
+  th { background: #f0fdfa; }
+  .ref { color: #0f766e; text-decoration: underline; text-underline-offset: 2px; }
+  h2.sec { font-size: 1.35rem; font-weight: 700; margin: 2.25rem 0 .75rem; }
+  .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem 1.25rem; }
+  .tree { background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 1rem 1.25rem; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  ul.dots { list-style: disc; padding-left: 1.25rem; }
+  ol.nums { list-style: decimal; padding-left: 1.25rem; }
+  .block { scroll-margin-top: 1rem; }
+  .block:target { outline: 3px solid #f59e0b; }
+  @media print { aside { display: none; } }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+<div class="mx-auto flex max-w-[1500px] flex-col gap-6 p-4 lg:flex-row">
+  <aside class="shrink-0 lg:sticky lg:top-4 lg:w-60 lg:self-start">
+    <div class="box">
+      <p class="mb-2 font-bold text-teal-800">Job Tracker, explained</p>
+      <a href="index.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">1. Start here</a>
+<a href="requirements.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">2. Brief checklist</a>
+<a href="pages.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">3. Pages</a>
+<a href="components.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">4. Components</a>
+<a href="state-hooks.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">5. State and hooks</a>
+<a href="storage.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">6. Saved data</a>
+<a href="qa.html" class="block rounded-lg px-3 py-1.5 text-sm bg-teal-700 font-semibold text-white">7. Presentation and Q&amp;A</a>
+      <p class="mt-4 mb-1 px-3 text-xs font-bold uppercase text-slate-400">Code, line by line</p>
+      <a href="code-core.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Start-up, routing, Context and hooks</a>
+<a href="code-utils.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Logic and data helpers</a>
+<a href="code-pages.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Pages</a>
+<a href="code-components.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Reusable components</a>
+<a href="code-home.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Home page sections</a>
+<a href="code-config.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Configuration and styles</a>
+    </div>
+  </aside>
+  <main class="min-w-0 flex-1 pb-16">
+    <h1 class="text-3xl font-bold">Presentation and Q&amp;A</h1>
+    <p class="mt-1 mb-4 text-slate-600">A 7-minute plan that follows the brief, and likely questions.</p>
+    <h2 class="sec">7-minute plan</h2><div class="overflow-x-auto"><table><thead><tr><th>Time</th><th>Do</th><th>Say</th></tr></thead><tbody><tr><td>0:00 – 0:30</td><td>Show the home page</td><td>“I chose Option B, a job application tracker. It runs in the browser with no backend.”</td></tr><tr><td>0:30 – 2:00</td><td>Show the <a class="ref" href="index.html">component tree</a></td><td>What is in Context (applications, user, theme), what is local (form text, filters), and why.</td></tr><tr><td>2:00 – 5:00</td><td>Live demo</td><td>Log in, add, edit, change status, add a note, filter and search, delete with confirm, save a job from Explore, refresh, log out, open /dashboard to show the redirect.</td></tr><tr><td>5:00 – 6:30</td><td>Open the code</td><td><a class="ref" href="code-core.html#src-hooks-uselocalstorage-js">hooks/useLocalStorage.js</a>, then the effect in <a class="ref" href="code-core.html#src-hooks-usejobs-js">hooks/useJobs.js</a> and its <code>[attempt]</code> dependency.</td></tr><tr><td>6:30 – 7:00</td><td>Hardest problem</td><td>Pick one you understand. Example: three job APIs send different shapes, solved by converting all of them with one <code>makeJob</code> function.</td></tr></tbody></table></div><h2 class="sec">Likely questions</h2><details class="box mb-2"><summary class="cursor-pointer font-semibold">Why is applications in Context and not in a page?</summary><p class="mt-2">Several pages need it: Dashboard, list, detail, editor and the Save button. In one page it would be lost or have to be passed through many levels.</p></details><details class="box mb-2"><summary class="cursor-pointer font-semibold">Why are search and sort not in Context?</summary><p class="mt-2">Only the Applications page needs them, so they stay close to where they are used.</p></details><details class="box mb-2"><summary class="cursor-pointer font-semibold">What happens if you remove <code>value</code> from the useLocalStorage effect?</summary><p class="mt-2">The effect would run only on the first render (or when the key changes), so later changes would not be saved.</p></details><details class="box mb-2"><summary class="cursor-pointer font-semibold">What if you remove <code>[attempt]</code> from the effect in useJobs?</summary><p class="mt-2">With no array it runs after every render. Each run aborts the previous request and starts another, and setting state renders again, so it can loop. With <code>[]</code>, “Try again” would stop working.</p></details><details class="box mb-2"><summary class="cursor-pointer font-semibold">Why does the list need a key, and why not the index?</summary><p class="mt-2">React uses the key to know which item is which. After sorting or deleting, indexes change, so state or DOM could attach to the wrong item. Ids never change.</p></details><details class="box mb-2"><summary class="cursor-pointer font-semibold">Where do you lift state up? What breaks if you do not?</summary><p class="mt-2">search and sort in Applications. If they lived inside FilterBar, the list could not read them and filtering would not work.</p></details><details class="box mb-2"><summary class="cursor-pointer font-semibold">How does the protected route work?</summary><p class="mt-2">ProtectedRoute reads <code>user</code>. Without one it renders Navigate to /login and remembers the address; otherwise it renders the Outlet.</p></details><details class="box mb-2"><summary class="cursor-pointer font-semibold">Is the login secure?</summary><p class="mt-2">No. It is a fake login, as the brief asks: it only stores a name in this browser.</p></details><details class="box mb-2"><summary class="cursor-pointer font-semibold">What renders when you change a status on a card?</summary><p class="mt-2">onStatusChange calls changeStatus, which builds a new array. The Context value changes, components using it re-render, the badge and counts update, and the effect saves to localStorage.</p></details><details class="box mb-2"><summary class="cursor-pointer font-semibold">Why use useMemo?</summary><p class="mt-2">To avoid repeating work, such as filtering hundreds of jobs, when something unrelated changes. It is not needed for cheap calculations.</p></details><details class="box mb-2"><summary class="cursor-pointer font-semibold">Why is there no Redux?</summary><p class="mt-2">The brief does not allow state libraries, and Context with hooks is enough for this size.</p></details><details class="box mb-2"><summary class="cursor-pointer font-semibold">How do you handle API errors?</summary><p class="mt-2">allSettled lets one source fail while others show. A message and “Try again” appear, and cached jobs are used if everything fails.</p></details><details class="box mb-2"><summary class="cursor-pointer font-semibold">Why the rewrite in vercel.json?</summary><p class="mt-2">Routes exist only in the browser. The rewrite serves index.html for every address so a refresh does not give a 404.</p></details><details class="box mb-2"><summary class="cursor-pointer font-semibold">What would you improve next?</summary><p class="mt-2">Add a real backend and login so data works across devices, and add automated tests.</p></details><h2 class="sec">Before the day</h2><ul class="box dots"><li>The brief says AI is allowed for learning and debugging, but you must be able to explain every line. Read the code pages, then explain each file aloud without looking.</li><li>Try small changes yourself, such as adding a status colour or a form field, so you are ready if asked.</li><li>Add your demo applications on the live site before presenting.</li></ul>
+  </main>
+</div>
+</body>
+</html>

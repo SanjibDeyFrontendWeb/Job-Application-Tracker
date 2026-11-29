@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start here · Job Tracker explained</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  /* Plain CSS, so the pages stay readable without internet */
+  body { font-family: system-ui, "Segoe UI", sans-serif; line-height: 1.65; }
+  code { font-family: Consolas, ui-monospace, monospace; font-size: .9em; background: #eef6f4; color: #0f4f46; padding: .05em .3em; border-radius: 4px; }
+  .code { background: #0f172a; color: #e2e8f0; font-family: Consolas, ui-monospace, monospace; font-size: 12.5px; line-height: 1.6; padding: .75rem .5rem; overflow-x: auto; }
+  .row { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); }
+  .num { color: #64748b; text-align: right; padding-right: .75rem; user-select: none; }
+  .txt { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: .92rem; }
+  th, td { border: 1px solid #e2e8f0; padding: .55rem .7rem; text-align: left; vertical-align: top; }
+  th { background: #f0fdfa; }
+  .ref { color: #0f766e; text-decoration: underline; text-underline-offset: 2px; }
+  h2.sec { font-size: 1.35rem; font-weight: 700; margin: 2.25rem 0 .75rem; }
+  .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem 1.25rem; }
+  .tree { background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 1rem 1.25rem; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  ul.dots { list-style: disc; padding-left: 1.25rem; }
+  ol.nums { list-style: decimal; padding-left: 1.25rem; }
+  .block { scroll-margin-top: 1rem; }
+  .block:target { outline: 3px solid #f59e0b; }
+  @media print { aside { display: none; } }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+<div class="mx-auto flex max-w-[1500px] flex-col gap-6 p-4 lg:flex-row">
+  <aside class="shrink-0 lg:sticky lg:top-4 lg:w-60 lg:self-start">
+    <div class="box">
+      <p class="mb-2 font-bold text-teal-800">Job Tracker, explained</p>
+      <a href="index.html" class="block rounded-lg px-3 py-1.5 text-sm bg-teal-700 font-semibold text-white">1. Start here</a>
+<a href="requirements.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">2. Brief checklist</a>
+<a href="pages.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">3. Pages</a>
+<a href="components.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">4. Components</a>
+<a href="state-hooks.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">5. State and hooks</a>
+<a href="storage.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">6. Saved data</a>
+<a href="qa.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">7. Presentation and Q&amp;A</a>
+      <p class="mt-4 mb-1 px-3 text-xs font-bold uppercase text-slate-400">Code, line by line</p>
+      <a href="code-core.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Start-up, routing, Context and hooks</a>
+<a href="code-utils.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Logic and data helpers</a>
+<a href="code-pages.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Pages</a>
+<a href="code-components.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Reusable components</a>
+<a href="code-home.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Home page sections</a>
+<a href="code-config.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Configuration and styles</a>
+    </div>
+  </aside>
+  <main class="min-w-0 flex-1 pb-16">
+    <h1 class="text-3xl font-bold">Start here</h1>
+    <p class="mt-1 mb-4 text-slate-600">Job Application Tracker, Milestone 3, Option B. Live: hunt-jobs-app.vercel.app</p>
+    <div class="box"><p>A React app to manage a job hunt. You can save live remote jobs or add your own, move each one through <strong>Saved → Applied → Interview → Offer / Rejected</strong>, keep dated notes, and see your response rate. There is <strong>no backend</strong>: your data stays in the browser.</p>
+<p class="mt-2"><a class="ref" href="https://hunt-jobs-app.vercel.app">Open the live site</a> · <a class="ref" href="https://github.com/SanjibDeyFrontendWeb/Job-Application-Tracker">GitHub repository</a></p></div><h2 class="sec">Tools used, and why</h2><div class="overflow-x-auto"><table><thead><tr><th>Tool</th><th>Why it is used</th></tr></thead><tbody><tr><td>React 19</td><td>Build the screen from reusable components that re-render when state changes.</td></tr><tr><td>Vite</td><td>Fast local server and production build.</td></tr><tr><td>React Router</td><td>Several pages in one app, with a shared layout, dynamic and protected routes.</td></tr><tr><td>Context API + hooks</td><td>Share data between pages without Redux or Zustand (the brief does not allow them).</td></tr><tr><td>localStorage</td><td>Keep data after a refresh without a server.</td></tr><tr><td>Tailwind CSS</td><td>Style elements with class names; our colours are defined in one file.</td></tr><tr><td>Jobicy, Remote OK, Remotive</td><td>Free job APIs that need no key.</td></tr><tr><td>Vercel</td><td>Hosts the live website.</td></tr></tbody></table></div><h2 class="sec">How the data flows</h2><pre class="tree">  user action (click, type)
+        │
+        ▼
+  page component ── calls an action from a hook, e.g. changeStatus(id, 'Offer')
+        │
+        ▼
+  ApplicationsProvider (Context) ── makes a NEW array
+        │
+        ├──► useLocalStorage effect writes it to localStorage
+        │
+        ▼
+  every component that reads the Context re-renders
+
+  Data goes DOWN as props. Events go UP as callback functions.</pre><h2 class="sec">Component tree</h2><pre class="tree">BrowserRouter
+└─ ThemeProvider
+   └─ AuthProvider
+      └─ ApplicationsProvider
+         └─ App
+            └─ Layout
+               ├─ Navbar ─ Logo, Button
+               ├─ Footer ─ Logo
+               └─ &lt;Outlet /&gt;
+                  ├─ Home ─ HeroSlider (HeroStats ─ CountUp), Categories, JobList, HowItWorks, Features, Faq, CallToAction (Reveal, Card)
+                  ├─ Login ─ LoginPanel (Reveal), FormInput, Button
+                  └─ ProtectedRoute
+                     ├─ Dashboard ─ PageHeader, StatBox, Card, Badge, EmptyState
+                     ├─ Applications
+                     │  ├─ FilterBar ─ SearchInput
+                     │  ├─ ApplicationCard ─ Card, CompanyAvatar, Badge, StatusSelect, Button
+                     │  ├─ EmptyState
+                     │  └─ ConfirmDialog ─ Modal
+                     ├─ ApplicationEditor ─ ApplicationForm ─ FormInput, Button
+                     ├─ ApplicationDetail ─ Badge, StatusSelect, NotesTimeline, ConfirmDialog
+                     └─ ExploreJobs ─ JobFilters (SearchInput, FormInput), CategoryChips, JobList
+
+JobList ─ JobCard (CompanyAvatar), SaveJobButton, Skeleton, EmptyState</pre><h2 class="sec">Folder structure</h2><div class="overflow-x-auto"><table><thead><tr><th>Folder or file</th><th>What goes in it</th></tr></thead><tbody><tr><td><a class="ref" href="code-core.html#src-main-jsx">main.jsx</a></td><td>Start-up and providers</td></tr><tr><td><a class="ref" href="code-core.html#src-app-jsx">App.jsx</a></td><td>Routes</td></tr><tr><td><code>src/pages/</code></td><td>One component per screen</td></tr><tr><td><code>src/components/</code></td><td>Reusable pieces; <code>home/</code> holds the landing page sections</td></tr><tr><td><code>src/context/</code></td><td>Global state: applications, login, theme</td></tr><tr><td><code>src/hooks/</code></td><td>Custom hooks</td></tr><tr><td><code>src/utils/</code></td><td>Plain functions: validation, statistics, filtering, API calls</td></tr><tr><td><a class="ref" href="code-config.html#src-index-css">index.css</a></td><td>Colours, font and base styles</td></tr></tbody></table></div><h2 class="sec">How it was built, in order</h2><ul class="box nums"><li>Create the React project with Vite and add Tailwind and React Router.</li><li>Fake login: <code>useLocalStorage</code> and the auth Context.</li><li>Reusable components, then the shared layout with navbar, footer and dark mode.</li><li>Public home page with live job listings.</li><li>Applications Context, then the add/edit form.</li><li>List page: change status, confirm delete, filter, search, sort.</li><li>Detail page with notes timeline, then the dashboard.</li><li>Explore Jobs page with “save to tracker”.</li><li>Responsive fixes, README, deployment, then several design improvements.</li></ul><h2 class="sec">Run it on your computer</h2><pre class="tree">npm install
+npm run dev      # then open http://localhost:5173</pre>
+  </main>
+</div>
+</body>
+</html>

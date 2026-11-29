@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pages: what happens where · Job Tracker explained</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  /* Plain CSS, so the pages stay readable without internet */
+  body { font-family: system-ui, "Segoe UI", sans-serif; line-height: 1.65; }
+  code { font-family: Consolas, ui-monospace, monospace; font-size: .9em; background: #eef6f4; color: #0f4f46; padding: .05em .3em; border-radius: 4px; }
+  .code { background: #0f172a; color: #e2e8f0; font-family: Consolas, ui-monospace, monospace; font-size: 12.5px; line-height: 1.6; padding: .75rem .5rem; overflow-x: auto; }
+  .row { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); }
+  .num { color: #64748b; text-align: right; padding-right: .75rem; user-select: none; }
+  .txt { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: .92rem; }
+  th, td { border: 1px solid #e2e8f0; padding: .55rem .7rem; text-align: left; vertical-align: top; }
+  th { background: #f0fdfa; }
+  .ref { color: #0f766e; text-decoration: underline; text-underline-offset: 2px; }
+  h2.sec { font-size: 1.35rem; font-weight: 700; margin: 2.25rem 0 .75rem; }
+  .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem 1.25rem; }
+  .tree { background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 1rem 1.25rem; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  ul.dots { list-style: disc; padding-left: 1.25rem; }
+  ol.nums { list-style: decimal; padding-left: 1.25rem; }
+  .block { scroll-margin-top: 1rem; }
+  .block:target { outline: 3px solid #f59e0b; }
+  @media print { aside { display: none; } }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+<div class="mx-auto flex max-w-[1500px] flex-col gap-6 p-4 lg:flex-row">
+  <aside class="shrink-0 lg:sticky lg:top-4 lg:w-60 lg:self-start">
+    <div class="box">
+      <p class="mb-2 font-bold text-teal-800">Job Tracker, explained</p>
+      <a href="index.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">1. Start here</a>
+<a href="requirements.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">2. Brief checklist</a>
+<a href="pages.html" class="block rounded-lg px-3 py-1.5 text-sm bg-teal-700 font-semibold text-white">3. Pages</a>
+<a href="components.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">4. Components</a>
+<a href="state-hooks.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">5. State and hooks</a>
+<a href="storage.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">6. Saved data</a>
+<a href="qa.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">7. Presentation and Q&amp;A</a>
+      <p class="mt-4 mb-1 px-3 text-xs font-bold uppercase text-slate-400">Code, line by line</p>
+      <a href="code-core.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Start-up, routing, Context and hooks</a>
+<a href="code-utils.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Logic and data helpers</a>
+<a href="code-pages.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Pages</a>
+<a href="code-components.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Reusable components</a>
+<a href="code-home.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Home page sections</a>
+<a href="code-config.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Configuration and styles</a>
+    </div>
+  </aside>
+  <main class="min-w-0 flex-1 pb-16">
+    <h1 class="text-3xl font-bold">Pages: what happens where</h1>
+    <p class="mt-1 mb-4 text-slate-600">Each screen with its address, components, state and hooks.</p>
+    <div class="grid gap-4 xl:grid-cols-2"><div class="box"><h2 class="text-xl font-bold">Home</h2>
+<p class="text-sm"><code>/</code> · Public</p><p class="mt-2">Shows what the app does and the 6 newest jobs.</p>
+<p class="mt-2 text-sm"><strong>File:</strong> <a class="ref" href="code-pages.html#src-pages-home-jsx">pages/Home.jsx</a></p>
+<p class="text-sm"><strong>Components:</strong> HeroSlider, HeroStats, Categories, JobList, HowItWorks, Features, Faq, CallToAction</p>
+<p class="text-sm"><strong>State:</strong> None of its own (the slider has slide number, paused, search text)</p>
+<p class="text-sm"><strong>Hooks:</strong> useAuth, useJobs</p></div><div class="box"><h2 class="text-xl font-bold">Login</h2>
+<p class="text-sm"><code>/login</code> · Public</p><p class="mt-2">Saves a name, then returns you to the page you wanted.</p>
+<p class="mt-2 text-sm"><strong>File:</strong> <a class="ref" href="code-pages.html#src-pages-login-jsx">pages/Login.jsx</a></p>
+<p class="text-sm"><strong>Components:</strong> LoginPanel, FormInput, Button, Icon</p>
+<p class="text-sm"><strong>State:</strong> name, error</p>
+<p class="text-sm"><strong>Hooks:</strong> useAuth, useLocation</p></div><div class="box"><h2 class="text-xl font-bold">Dashboard</h2>
+<p class="text-sm"><code>/dashboard</code> · Protected</p><p class="mt-2">Counts per status, response rate, recent items, upcoming interviews.</p>
+<p class="mt-2 text-sm"><strong>File:</strong> <a class="ref" href="code-pages.html#src-pages-dashboard-jsx">pages/Dashboard.jsx</a></p>
+<p class="text-sm"><strong>Components:</strong> PageHeader, StatBox, Card, Badge, EmptyState, Button</p>
+<p class="text-sm"><strong>State:</strong> No local state; derived values only</p>
+<p class="text-sm"><strong>Hooks:</strong> useAuth, useApplications, useMemo</p></div><div class="box"><h2 class="text-xl font-bold">Applications</h2>
+<p class="text-sm"><code>/applications</code> · Protected</p><p class="mt-2">Filter, search, sort, change status, delete.</p>
+<p class="mt-2 text-sm"><strong>File:</strong> <a class="ref" href="code-pages.html#src-pages-applications-jsx">pages/Applications.jsx</a></p>
+<p class="text-sm"><strong>Components:</strong> FilterBar, ApplicationCard, ConfirmDialog, EmptyState, PageHeader</p>
+<p class="text-sm"><strong>State:</strong> search, sort, toDelete; status in the URL</p>
+<p class="text-sm"><strong>Hooks:</strong> useApplications, useSearchParams, useMemo</p></div><div class="box"><h2 class="text-xl font-bold">Add / Edit</h2>
+<p class="text-sm"><code>/applications/new and /applications/:id/edit</code> · Protected</p><p class="mt-2">One page for creating and editing.</p>
+<p class="mt-2 text-sm"><strong>File:</strong> <a class="ref" href="code-pages.html#src-pages-applicationeditor-jsx">pages/ApplicationEditor.jsx</a></p>
+<p class="text-sm"><strong>Components:</strong> ApplicationForm, PageHeader, EmptyState</p>
+<p class="text-sm"><strong>State:</strong> Form values and errors (inside ApplicationForm)</p>
+<p class="text-sm"><strong>Hooks:</strong> useParams, useNavigate, useApplications</p></div><div class="box"><h2 class="text-xl font-bold">Application detail</h2>
+<p class="text-sm"><code>/applications/:id</code> · Protected</p><p class="mt-2">Full information and dated notes.</p>
+<p class="mt-2 text-sm"><strong>File:</strong> <a class="ref" href="code-pages.html#src-pages-applicationdetail-jsx">pages/ApplicationDetail.jsx</a></p>
+<p class="text-sm"><strong>Components:</strong> NotesTimeline, Badge, StatusSelect, Card, ConfirmDialog</p>
+<p class="text-sm"><strong>State:</strong> confirming (note fields are inside NotesTimeline)</p>
+<p class="text-sm"><strong>Hooks:</strong> useParams, useNavigate, useApplications</p></div><div class="box"><h2 class="text-xl font-bold">Explore Jobs</h2>
+<p class="text-sm"><code>/explore</code> · Protected</p><p class="mt-2">Live jobs with filters and save to tracker.</p>
+<p class="mt-2 text-sm"><strong>File:</strong> <a class="ref" href="code-pages.html#src-pages-explorejobs-jsx">pages/ExploreJobs.jsx</a></p>
+<p class="text-sm"><strong>Components:</strong> JobFilters, CategoryChips, JobList, JobCard, SaveJobButton</p>
+<p class="text-sm"><strong>State:</strong> limit; filters in the URL</p>
+<p class="text-sm"><strong>Hooks:</strong> useJobs, useSearchParams, useMemo</p></div><div class="box"><h2 class="text-xl font-bold">Not found</h2>
+<p class="text-sm"><code>any other address</code> · Public</p><p class="mt-2">Friendly 404.</p>
+<p class="mt-2 text-sm"><strong>File:</strong> <a class="ref" href="code-pages.html#src-pages-notfound-jsx">pages/NotFound.jsx</a></p>
+<p class="text-sm"><strong>Components:</strong> EmptyState, Button</p>
+<p class="text-sm"><strong>State:</strong> None</p>
+<p class="text-sm"><strong>Hooks:</strong> None</p></div></div>
+  </main>
+</div>
+</body>
+</html>

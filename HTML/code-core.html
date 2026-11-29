@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start-up, routing, Context and hooks · Job Tracker explained</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  /* Plain CSS, so the pages stay readable without internet */
+  body { font-family: system-ui, "Segoe UI", sans-serif; line-height: 1.65; }
+  code { font-family: Consolas, ui-monospace, monospace; font-size: .9em; background: #eef6f4; color: #0f4f46; padding: .05em .3em; border-radius: 4px; }
+  .code { background: #0f172a; color: #e2e8f0; font-family: Consolas, ui-monospace, monospace; font-size: 12.5px; line-height: 1.6; padding: .75rem .5rem; overflow-x: auto; }
+  .row { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); }
+  .num { color: #64748b; text-align: right; padding-right: .75rem; user-select: none; }
+  .txt { white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: .92rem; }
+  th, td { border: 1px solid #e2e8f0; padding: .55rem .7rem; text-align: left; vertical-align: top; }
+  th { background: #f0fdfa; }
+  .ref { color: #0f766e; text-decoration: underline; text-underline-offset: 2px; }
+  h2.sec { font-size: 1.35rem; font-weight: 700; margin: 2.25rem 0 .75rem; }
+  .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem 1.25rem; }
+  .tree { background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 1rem 1.25rem; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  ul.dots { list-style: disc; padding-left: 1.25rem; }
+  ol.nums { list-style: decimal; padding-left: 1.25rem; }
+  .block { scroll-margin-top: 1rem; }
+  .block:target { outline: 3px solid #f59e0b; }
+  @media print { aside { display: none; } }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+<div class="mx-auto flex max-w-[1500px] flex-col gap-6 p-4 lg:flex-row">
+  <aside class="shrink-0 lg:sticky lg:top-4 lg:w-60 lg:self-start">
+    <div class="box">
+      <p class="mb-2 font-bold text-teal-800">Job Tracker, explained</p>
+      <a href="index.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">1. Start here</a>
+<a href="requirements.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">2. Brief checklist</a>
+<a href="pages.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">3. Pages</a>
+<a href="components.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">4. Components</a>
+<a href="state-hooks.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">5. State and hooks</a>
+<a href="storage.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">6. Saved data</a>
+<a href="qa.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">7. Presentation and Q&amp;A</a>
+      <p class="mt-4 mb-1 px-3 text-xs font-bold uppercase text-slate-400">Code, line by line</p>
+      <a href="code-core.html" class="block rounded-lg px-3 py-1.5 text-sm bg-teal-700 font-semibold text-white">Start-up, routing, Context and hooks</a>
+<a href="code-utils.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Logic and data helpers</a>
+<a href="code-pages.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Pages</a>
+<a href="code-components.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Reusable components</a>
+<a href="code-home.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Home page sections</a>
+<a href="code-config.html" class="block rounded-lg px-3 py-1.5 text-sm text-slate-700 hover:bg-teal-50">Configuration and styles</a>
+    </div>
+  </aside>
+  <main class="min-w-0 flex-1 pb-16">
+    <h1 class="text-3xl font-bold">Start-up, routing, Context and hooks</h1>
+    <p class="mt-1 mb-4 text-slate-600">How the app starts, which address shows which page, and where the shared data lives.</p>
+    <div class="box flex flex-wrap gap-x-4 gap-y-1 text-sm"><a class="ref" href="#src-main-jsx">main.jsx</a><a class="ref" href="#src-app-jsx">App.jsx</a><a class="ref" href="#src-context-applicationscontext-js">context/ApplicationsContext.js</a><a class="ref" href="#src-context-applicationsprovider-jsx">context/ApplicationsProvider.jsx</a><a class="ref" href="#src-context-authcontext-js">context/AuthContext.js</a><a class="ref" href="#src-context-authprovider-jsx">context/AuthProvider.jsx</a><a class="ref" href="#src-context-themecontext-js">context/ThemeContext.js</a><a class="ref" href="#src-context-themeprovider-jsx">context/ThemeProvider.jsx</a><a class="ref" href="#src-hooks-uselocalstorage-js">hooks/useLocalStorage.js</a><a class="ref" href="#src-hooks-useapplications-js">hooks/useApplications.js</a><a class="ref" href="#src-hooks-useauth-js">hooks/useAuth.js</a><a class="ref" href="#src-hooks-usetheme-js">hooks/useTheme.js</a><a class="ref" href="#src-hooks-usejobs-js">hooks/useJobs.js</a></div><section id="src-main-jsx" class="mt-8 overflow-hidden rounded-xl border border-slate-300">
+<header class="bg-teal-800 px-4 py-3 text-white"><h2 class="font-mono text-lg font-bold">src/main.jsx</h2><p class="text-sm text-teal-50">The entry point. It puts React on the page and wraps the app in its providers.</p></header>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-main-jsx-1">
+<div class="code"><div class="row"><span class="num">1</span><span class="txt">import { StrictMode } from 'react'</span></div><div class="row"><span class="num">2</span><span class="txt">import { createRoot } from 'react-dom/client'</span></div><div class="row"><span class="num">3</span><span class="txt">import { BrowserRouter } from 'react-router'</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 1–3</p><p>Imports from React and React Router. <code>createRoot</code> draws the app. <code>StrictMode</code> runs extra checks in development (it runs effects twice to expose missing cleanup). <code>BrowserRouter</code> connects the app to the address bar.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-main-jsx-4">
+<div class="code"><div class="row"><span class="num">4</span><span class="txt">import App from './App.jsx'</span></div><div class="row"><span class="num">5</span><span class="txt">import ApplicationsProvider from './context/ApplicationsProvider.jsx'</span></div><div class="row"><span class="num">6</span><span class="txt">import AuthProvider from './context/AuthProvider.jsx'</span></div><div class="row"><span class="num">7</span><span class="txt">import ThemeProvider from './context/ThemeProvider.jsx'</span></div><div class="row"><span class="num">8</span><span class="txt">import './index.css'</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 4–8</p><p>Imports the root component, the three Context providers and the global stylesheet.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-main-jsx-9">
+<div class="code"><div class="row"><span class="num">9</span><span class="txt"> </span></div><div class="row"><span class="num">10</span><span class="txt">createRoot(document.getElementById('root')).render(</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 9–10</p><p>Finds <code>&lt;div id=&quot;root&quot;&gt;</code> in <code>index.html</code> and renders React inside it.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-main-jsx-11">
+<div class="code"><div class="row"><span class="num">11</span><span class="txt">  &lt;StrictMode&gt;</span></div><div class="row"><span class="num">12</span><span class="txt">    &lt;BrowserRouter&gt;</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 11–12</p><p><code>StrictMode</code> is the outer wrapper. <code>BrowserRouter</code> comes next so every component below can use routing.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-main-jsx-13">
+<div class="code"><div class="row"><span class="num">13</span><span class="txt">      &lt;ThemeProvider&gt;</span></div><div class="row"><span class="num">14</span><span class="txt">        &lt;AuthProvider&gt;</span></div><div class="row"><span class="num">15</span><span class="txt">          &lt;ApplicationsProvider&gt;</span></div><div class="row"><span class="num">16</span><span class="txt">            &lt;App /&gt;</span></div><div class="row"><span class="num">17</span><span class="txt">          &lt;/ApplicationsProvider&gt;</span></div><div class="row"><span class="num">18</span><span class="txt">        &lt;/AuthProvider&gt;</span></div><div class="row"><span class="num">19</span><span class="txt">      &lt;/ThemeProvider&gt;</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 13–19</p><p>The providers. <strong>Why here:</strong> a Context value is visible only to components inside its provider, so they wrap the whole app. <code>ThemeProvider</code> holds dark mode, <code>AuthProvider</code> the logged-in name, <code>ApplicationsProvider</code> the job applications.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-main-jsx-20">
+<div class="code"><div class="row"><span class="num">20</span><span class="txt">    &lt;/BrowserRouter&gt;</span></div><div class="row"><span class="num">21</span><span class="txt">  &lt;/StrictMode&gt;,</span></div><div class="row"><span class="num">22</span><span class="txt">)</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 20–22</p><p>Closes the wrappers and the <code>render</code> call.</p></div>
+</div>
+</section>
+<section id="src-app-jsx" class="mt-8 overflow-hidden rounded-xl border border-slate-300">
+<header class="bg-teal-800 px-4 py-3 text-white"><h2 class="font-mono text-lg font-bold">src/App.jsx</h2><p class="text-sm text-teal-50">The route table: which component appears for which address.</p></header>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-app-jsx-1">
+<div class="code"><div class="row"><span class="num">1</span><span class="txt">import { Route, Routes } from 'react-router'</span></div><div class="row"><span class="num">2</span><span class="txt">import Layout from './components/Layout.jsx'</span></div><div class="row"><span class="num">3</span><span class="txt">import ProtectedRoute from './components/ProtectedRoute.jsx'</span></div><div class="row"><span class="num">4</span><span class="txt">import ApplicationDetail from './pages/ApplicationDetail.jsx'</span></div><div class="row"><span class="num">5</span><span class="txt">import ApplicationEditor from './pages/ApplicationEditor.jsx'</span></div><div class="row"><span class="num">6</span><span class="txt">import Applications from './pages/Applications.jsx'</span></div><div class="row"><span class="num">7</span><span class="txt">import Dashboard from './pages/Dashboard.jsx'</span></div><div class="row"><span class="num">8</span><span class="txt">import ExploreJobs from './pages/ExploreJobs.jsx'</span></div><div class="row"><span class="num">9</span><span class="txt">import Home from './pages/Home.jsx'</span></div><div class="row"><span class="num">10</span><span class="txt">import Login from './pages/Login.jsx'</span></div><div class="row"><span class="num">11</span><span class="txt">import NotFound from './pages/NotFound.jsx'</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 1–11</p><p>Imports the router's <code>Routes</code> and <code>Route</code>, the shared layout, the guard and every page.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-app-jsx-12">
+<div class="code"><div class="row"><span class="num">12</span><span class="txt"> </span></div><div class="row"><span class="num">13</span><span class="txt">export default function App() {</span></div><div class="row"><span class="num">14</span><span class="txt">  return (</span></div><div class="row"><span class="num">15</span><span class="txt">    &lt;Routes&gt;</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 12–15</p><p><code>Routes</code> looks at the current address and renders the best matching <code>Route</code>.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-app-jsx-16">
+<div class="code"><div class="row"><span class="num">16</span><span class="txt">      {/* One shared layout for every page */}</span></div><div class="row"><span class="num">17</span><span class="txt">      &lt;Route element={&lt;Layout /&gt;}&gt;</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 16–17</p><p>A route with no path, only <code>element</code>. <strong>Shared layout:</strong> every child route renders inside <code>Layout</code>, so the navbar and footer exist once.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-app-jsx-18">
+<div class="code"><div class="row"><span class="num">18</span><span class="txt">        {/* Public */}</span></div><div class="row"><span class="num">19</span><span class="txt">        &lt;Route index element={&lt;Home /&gt;} /&gt;</span></div><div class="row"><span class="num">20</span><span class="txt">        &lt;Route path=&quot;login&quot; element={&lt;Login /&gt;} /&gt;</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 18–20</p><p>Public pages. <code>index</code> means the address <code>/</code>.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-app-jsx-21">
+<div class="code"><div class="row"><span class="num">21</span><span class="txt"> </span></div><div class="row"><span class="num">22</span><span class="txt">        {/* Needs a logged-in user */}</span></div><div class="row"><span class="num">23</span><span class="txt">        &lt;Route element={&lt;ProtectedRoute /&gt;}&gt;</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 21–23</p><p>A second wrapper route: <code>ProtectedRoute</code>. Everything nested in it needs a logged-in user.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-app-jsx-24">
+<div class="code"><div class="row"><span class="num">24</span><span class="txt">          &lt;Route path=&quot;dashboard&quot; element={&lt;Dashboard /&gt;} /&gt;</span></div><div class="row"><span class="num">25</span><span class="txt">          &lt;Route path=&quot;applications&quot; element={&lt;Applications /&gt;} /&gt;</span></div><div class="row"><span class="num">26</span><span class="txt">          &lt;Route path=&quot;applications/new&quot; element={&lt;ApplicationEditor /&gt;} /&gt;</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 24–26</p><p>Dashboard, the applications list and the &quot;add&quot; form. <code>applications/new</code> reuses the editor page.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-app-jsx-27">
+<div class="code"><div class="row"><span class="num">27</span><span class="txt">          &lt;Route path=&quot;applications/:id&quot; element={&lt;ApplicationDetail /&gt;} /&gt;</span></div><div class="row"><span class="num">28</span><span class="txt">          &lt;Route path=&quot;applications/:id/edit&quot; element={&lt;ApplicationEditor /&gt;} /&gt;</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 27–28</p><p><strong>Dynamic routes:</strong> <code>:id</code> is a placeholder. <code>/applications/abc</code> and <code>/applications/xyz</code> use the same component, which reads the id from the address.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-app-jsx-29">
+<div class="code"><div class="row"><span class="num">29</span><span class="txt">          &lt;Route path=&quot;explore&quot; element={&lt;ExploreJobs /&gt;} /&gt;</span></div><div class="row"><span class="num">30</span><span class="txt">        &lt;/Route&gt;</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 29–30</p><p>The Explore Jobs page, also protected.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-app-jsx-31">
+<div class="code"><div class="row"><span class="num">31</span><span class="txt"> </span></div><div class="row"><span class="num">32</span><span class="txt">        &lt;Route path=&quot;*&quot; element={&lt;NotFound /&gt;} /&gt;</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 31–32</p><p><code>path=&quot;*&quot;</code> matches any unknown address and shows the 404 page.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-app-jsx-33">
+<div class="code"><div class="row"><span class="num">33</span><span class="txt">      &lt;/Route&gt;</span></div><div class="row"><span class="num">34</span><span class="txt">    &lt;/Routes&gt;</span></div><div class="row"><span class="num">35</span><span class="txt">  )</span></div><div class="row"><span class="num">36</span><span class="txt">}</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 33–36</p><p>Closes the elements.</p></div>
+</div>
+</section>
+<section id="src-context-applicationscontext-js" class="mt-8 overflow-hidden rounded-xl border border-slate-300">
+<header class="bg-teal-800 px-4 py-3 text-white"><h2 class="font-mono text-lg font-bold">src/context/ApplicationsContext.js</h2><p class="text-sm text-teal-50">Creates the Context object for applications.</p></header>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-applicationscontext-js-1">
+<div class="code"><div class="row"><span class="num">1</span><span class="txt">import { createContext } from 'react'</span></div><div class="row"><span class="num">2</span><span class="txt"> </span></div><div class="row"><span class="num">3</span><span class="txt">export const ApplicationsContext = createContext(null)</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 1–3</p><p><code>createContext(null)</code> makes an empty &quot;channel&quot;. The provider fills it. <code>null</code> is the value seen if there is no provider, which the hook uses to throw a clear error. It sits in its own file so the provider file exports only a component (this keeps hot reload working).</p></div>
+</div>
+</section>
+<section id="src-context-applicationsprovider-jsx" class="mt-8 overflow-hidden rounded-xl border border-slate-300">
+<header class="bg-teal-800 px-4 py-3 text-white"><h2 class="font-mono text-lg font-bold">src/context/ApplicationsProvider.jsx</h2><p class="text-sm text-teal-50">The single source of truth for all applications. This is the most important state in the app.</p></header>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-applicationsprovider-jsx-1">
+<div class="code"><div class="row"><span class="num">1</span><span class="txt">import { useLocalStorage } from '../hooks/useLocalStorage.js'</span></div><div class="row"><span class="num">2</span><span class="txt">import { today } from '../utils/applications.js'</span></div><div class="row"><span class="num">3</span><span class="txt">import { ApplicationsContext } from './ApplicationsContext.js'</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 1–3</p><p>Imports the custom storage hook, the <code>today()</code> helper and the Context.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-applicationsprovider-jsx-4">
+<div class="code"><div class="row"><span class="num">4</span><span class="txt"> </span></div><div class="row"><span class="num">5</span><span class="txt">// The single source of truth for applications, shared by every page</span></div><div class="row"><span class="num">6</span><span class="txt">export default function ApplicationsProvider({ children }) {</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 4–6</p><p>A component that receives <code>children</code>: whatever it wraps.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-applicationsprovider-jsx-7">
+<div class="code"><div class="row"><span class="num">7</span><span class="txt">  const [applications, setApplications] = useLocalStorage('job-tracker:applications', [])</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Line 7</p><p><strong>The main state.</strong> It behaves like <code>useState([])</code> but is saved in localStorage under <code>job-tracker:applications</code>. <strong>Why in Context:</strong> Dashboard, Applications, Detail, Editor and the Save button on job cards all need the same list.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-applicationsprovider-jsx-8">
+<div class="code"><div class="row"><span class="num">8</span><span class="txt"> </span></div><div class="row"><span class="num">9</span><span class="txt">  // Replace one application, leaving the others untouched</span></div><div class="row"><span class="num">10</span><span class="txt">  function patch(id, change) {</span></div><div class="row"><span class="num">11</span><span class="txt">    setApplications((list) =&gt;</span></div><div class="row"><span class="num">12</span><span class="txt">      list.map((item) =&gt; (item.id === id ? { ...item, ...change(item) } : item)),</span></div><div class="row"><span class="num">13</span><span class="txt">    )</span></div><div class="row"><span class="num">14</span><span class="txt">  }</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 8–14</p><p><code>patch</code> is a private helper. It maps over the list and replaces only the item with the matching id, using the spread operator to copy it. <strong>Why:</strong> React state must never be changed directly; a new array tells React to re-render.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-applicationsprovider-jsx-15">
+<div class="code"><div class="row"><span class="num">15</span><span class="txt"> </span></div><div class="row"><span class="num">16</span><span class="txt">  function addApplication(values) {</span></div><div class="row"><span class="num">17</span><span class="txt">    const id = crypto.randomUUID()</span></div><div class="row"><span class="num">18</span><span class="txt">    setApplications((list) =&gt; [{ ...values, id, timeline: [] }, ...list])</span></div><div class="row"><span class="num">19</span><span class="txt">    return id</span></div><div class="row"><span class="num">20</span><span class="txt">  }</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 15–20</p><p><strong>Create.</strong> <code>crypto.randomUUID()</code> makes a unique id, used for the URL and the list <code>key</code>. The new item goes at the front with an empty <code>timeline</code>. It returns the id so the editor can open the new page.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-applicationsprovider-jsx-21">
+<div class="code"><div class="row"><span class="num">21</span><span class="txt"> </span></div><div class="row"><span class="num">22</span><span class="txt">  const updateApplication = (id, values) =&gt; patch(id, () =&gt; values)</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 21–22</p><p><strong>Update.</strong> Replaces the fields with the form values.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-applicationsprovider-jsx-23">
+<div class="code"><div class="row"><span class="num">23</span><span class="txt"> </span></div><div class="row"><span class="num">24</span><span class="txt">  const deleteApplication = (id) =&gt;</span></div><div class="row"><span class="num">25</span><span class="txt">    setApplications((list) =&gt; list.filter((item) =&gt; item.id !== id))</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 23–25</p><p><strong>Delete.</strong> <code>filter</code> returns every item except this one.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-applicationsprovider-jsx-26">
+<div class="code"><div class="row"><span class="num">26</span><span class="txt"> </span></div><div class="row"><span class="num">27</span><span class="txt">  const changeStatus = (id, status) =&gt;</span></div><div class="row"><span class="num">28</span><span class="txt">    patch(id, (item) =&gt; ({</span></div><div class="row"><span class="num">29</span><span class="txt">      status,</span></div><div class="row"><span class="num">30</span><span class="txt">      // Moving out of &quot;Saved&quot; means you have now applied</span></div><div class="row"><span class="num">31</span><span class="txt">      appliedDate: status !== 'Saved' &amp;&amp; !item.appliedDate ? today() : item.appliedDate,</span></div><div class="row"><span class="num">32</span><span class="txt">    }))</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 26–32</p><p><strong>Status pipeline.</strong> Changes the status. If you move out of &quot;Saved&quot; without an applied date, today's date is filled in.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-applicationsprovider-jsx-33">
+<div class="code"><div class="row"><span class="num">33</span><span class="txt"> </span></div><div class="row"><span class="num">34</span><span class="txt">  const addNote = (id, note) =&gt;</span></div><div class="row"><span class="num">35</span><span class="txt">    patch(id, (item) =&gt; ({</span></div><div class="row"><span class="num">36</span><span class="txt">      timeline: [...item.timeline, { ...note, id: crypto.randomUUID() }],</span></div><div class="row"><span class="num">37</span><span class="txt">    }))</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 33–37</p><p>Adds a dated note to one application's timeline, with its own id.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-applicationsprovider-jsx-38">
+<div class="code"><div class="row"><span class="num">38</span><span class="txt"> </span></div><div class="row"><span class="num">39</span><span class="txt">  const deleteNote = (id, noteId) =&gt;</span></div><div class="row"><span class="num">40</span><span class="txt">    patch(id, (item) =&gt; ({ timeline: item.timeline.filter((note) =&gt; note.id !== noteId) }))</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 38–40</p><p>Deletes one note by id.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-applicationsprovider-jsx-41">
+<div class="code"><div class="row"><span class="num">41</span><span class="txt"> </span></div><div class="row"><span class="num">42</span><span class="txt">  const value = {</span></div><div class="row"><span class="num">43</span><span class="txt">    applications,</span></div><div class="row"><span class="num">44</span><span class="txt">    addApplication,</span></div><div class="row"><span class="num">45</span><span class="txt">    updateApplication,</span></div><div class="row"><span class="num">46</span><span class="txt">    deleteApplication,</span></div><div class="row"><span class="num">47</span><span class="txt">    changeStatus,</span></div><div class="row"><span class="num">48</span><span class="txt">    addNote,</span></div><div class="row"><span class="num">49</span><span class="txt">    deleteNote,</span></div><div class="row"><span class="num">50</span><span class="txt">  }</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 41–50</p><p>Collects the data and the actions into one object. Pages can change data only through these functions.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-applicationsprovider-jsx-51">
+<div class="code"><div class="row"><span class="num">51</span><span class="txt"> </span></div><div class="row"><span class="num">52</span><span class="txt">  return &lt;ApplicationsContext value={value}&gt;{children}&lt;/ApplicationsContext&gt;</span></div><div class="row"><span class="num">53</span><span class="txt">}</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 51–53</p><p>Gives that object to every component inside. React 19 lets you write <code>&lt;Context value={...}&gt;</code> without <code>.Provider</code>.</p></div>
+</div>
+</section>
+<section id="src-context-authcontext-js" class="mt-8 overflow-hidden rounded-xl border border-slate-300">
+<header class="bg-teal-800 px-4 py-3 text-white"><h2 class="font-mono text-lg font-bold">src/context/AuthContext.js</h2><p class="text-sm text-teal-50">Creates the Context object for the fake login.</p></header>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-authcontext-js-1">
+<div class="code"><div class="row"><span class="num">1</span><span class="txt">import { createContext } from 'react'</span></div><div class="row"><span class="num">2</span><span class="txt"> </span></div><div class="row"><span class="num">3</span><span class="txt">export const AuthContext = createContext(null)</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 1–3</p><p>An empty channel that <code>AuthProvider</code> fills.</p></div>
+</div>
+</section>
+<section id="src-context-authprovider-jsx" class="mt-8 overflow-hidden rounded-xl border border-slate-300">
+<header class="bg-teal-800 px-4 py-3 text-white"><h2 class="font-mono text-lg font-bold">src/context/AuthProvider.jsx</h2><p class="text-sm text-teal-50">The fake login. Only a name is stored; there is no password.</p></header>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-authprovider-jsx-1">
+<div class="code"><div class="row"><span class="num">1</span><span class="txt">import { useLocalStorage } from '../hooks/useLocalStorage.js'</span></div><div class="row"><span class="num">2</span><span class="txt">import { AuthContext } from './AuthContext.js'</span></div><div class="row"><span class="num">3</span><span class="txt"> </span></div><div class="row"><span class="num">4</span><span class="txt">// Fake login: only a name is stored, in this browser. There is no password.</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 1–4</p><p>Imports the storage hook and the Context.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-authprovider-jsx-5">
+<div class="code"><div class="row"><span class="num">5</span><span class="txt">export default function AuthProvider({ children }) {</span></div><div class="row"><span class="num">6</span><span class="txt">  const [user, setUser] = useLocalStorage('job-tracker:user', null)</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 5–6</p><p><code>user</code> is the name, or <code>null</code> when logged out. It is stored under <code>job-tracker:user</code>, so a refresh keeps you logged in.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-authprovider-jsx-7">
+<div class="code"><div class="row"><span class="num">7</span><span class="txt"> </span></div><div class="row"><span class="num">8</span><span class="txt">  const login = (name) =&gt; setUser(name)</span></div><div class="row"><span class="num">9</span><span class="txt">  const logout = () =&gt; setUser(null)</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 7–9</p><p><code>login</code> saves the name. <code>logout</code> sets it back to <code>null</code>.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-authprovider-jsx-10">
+<div class="code"><div class="row"><span class="num">10</span><span class="txt"> </span></div><div class="row"><span class="num">11</span><span class="txt">  return &lt;AuthContext value={{ user, login, logout }}&gt;{children}&lt;/AuthContext&gt;</span></div><div class="row"><span class="num">12</span><span class="txt">}</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 10–12</p><p>Shares <code>user</code>, <code>login</code> and <code>logout</code>. <strong>Why in Context:</strong> the navbar, route guard, home page, dashboard and Save button all need to know who is logged in.</p></div>
+</div>
+</section>
+<section id="src-context-themecontext-js" class="mt-8 overflow-hidden rounded-xl border border-slate-300">
+<header class="bg-teal-800 px-4 py-3 text-white"><h2 class="font-mono text-lg font-bold">src/context/ThemeContext.js</h2><p class="text-sm text-teal-50">Creates the Context object for the theme.</p></header>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-themecontext-js-1">
+<div class="code"><div class="row"><span class="num">1</span><span class="txt">import { createContext } from 'react'</span></div><div class="row"><span class="num">2</span><span class="txt"> </span></div><div class="row"><span class="num">3</span><span class="txt">export const ThemeContext = createContext(null)</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 1–3</p><p>An empty channel that <code>ThemeProvider</code> fills.</p></div>
+</div>
+</section>
+<section id="src-context-themeprovider-jsx" class="mt-8 overflow-hidden rounded-xl border border-slate-300">
+<header class="bg-teal-800 px-4 py-3 text-white"><h2 class="font-mono text-lg font-bold">src/context/ThemeProvider.jsx</h2><p class="text-sm text-teal-50">Dark mode (a stretch goal).</p></header>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-themeprovider-jsx-1">
+<div class="code"><div class="row"><span class="num">1</span><span class="txt">import { useEffect } from 'react'</span></div><div class="row"><span class="num">2</span><span class="txt">import { useLocalStorage } from '../hooks/useLocalStorage.js'</span></div><div class="row"><span class="num">3</span><span class="txt">import { ThemeContext } from './ThemeContext.js'</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 1–3</p><p>Imports <code>useEffect</code>, the storage hook and the Context.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-themeprovider-jsx-4">
+<div class="code"><div class="row"><span class="num">4</span><span class="txt"> </span></div><div class="row"><span class="num">5</span><span class="txt">export default function ThemeProvider({ children }) {</span></div><div class="row"><span class="num">6</span><span class="txt">  const [theme, setTheme] = useLocalStorage('job-tracker:theme', 'light')</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 4–6</p><p><code>theme</code> is <code>'light'</code> or <code>'dark'</code>, saved so your choice survives a refresh.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-themeprovider-jsx-7">
+<div class="code"><div class="row"><span class="num">7</span><span class="txt"> </span></div><div class="row"><span class="num">8</span><span class="txt">  // &lt;html&gt; lives outside React, so it is updated in an effect</span></div><div class="row"><span class="num">9</span><span class="txt">  useEffect(() =&gt; {</span></div><div class="row"><span class="num">10</span><span class="txt">    document.documentElement.classList.toggle('dark', theme === 'dark')</span></div><div class="row"><span class="num">11</span><span class="txt">  }, [theme])</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 7–11</p><p><strong>useEffect, dependency <code>[theme]</code>.</strong> The <code>&lt;html&gt;</code> element is outside React, so changing its class is a side effect. It adds the <code>dark</code> class when the theme is dark. It runs on first render and each time <code>theme</code> changes.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-themeprovider-jsx-12">
+<div class="code"><div class="row"><span class="num">12</span><span class="txt"> </span></div><div class="row"><span class="num">13</span><span class="txt">  const toggleTheme = () =&gt; setTheme((current) =&gt; (current === 'dark' ? 'light' : 'dark'))</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 12–13</p><p>Flips the theme. The function form <code>current =&gt; ...</code> always uses the latest value.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-context-themeprovider-jsx-14">
+<div class="code"><div class="row"><span class="num">14</span><span class="txt"> </span></div><div class="row"><span class="num">15</span><span class="txt">  return &lt;ThemeContext value={{ theme, toggleTheme }}&gt;{children}&lt;/ThemeContext&gt;</span></div><div class="row"><span class="num">16</span><span class="txt">}</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 14–16</p><p>Shares <code>theme</code> and <code>toggleTheme</code>.</p></div>
+</div>
+</section>
+<section id="src-hooks-uselocalstorage-js" class="mt-8 overflow-hidden rounded-xl border border-slate-300">
+<header class="bg-teal-800 px-4 py-3 text-white"><h2 class="font-mono text-lg font-bold">src/hooks/useLocalStorage.js</h2><p class="text-sm text-teal-50">Custom hook 1: like useState, but the value survives a refresh.</p></header>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-uselocalstorage-js-1">
+<div class="code"><div class="row"><span class="num">1</span><span class="txt">import { useEffect, useState } from 'react'</span></div><div class="row"><span class="num">2</span><span class="txt"> </span></div><div class="row"><span class="num">3</span><span class="txt">// Works like useState, but the value survives a page refresh.</span></div><div class="row"><span class="num">4</span><span class="txt">export function useLocalStorage(key, initialValue) {</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 1–4</p><p>Takes a storage <code>key</code> and a starting value. A custom hook is a function whose name starts with <code>use</code> and which calls other hooks.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-uselocalstorage-js-5">
+<div class="code"><div class="row"><span class="num">5</span><span class="txt">  // The function form means localStorage is read only on the first render</span></div><div class="row"><span class="num">6</span><span class="txt">  const [value, setValue] = useState(() =&gt; {</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 5–6</p><p><code>useState</code> is given a <strong>function</strong>, so localStorage is read only on the first render, not on every render.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-uselocalstorage-js-7">
+<div class="code"><div class="row"><span class="num">7</span><span class="txt">    try {</span></div><div class="row"><span class="num">8</span><span class="txt">      const saved = localStorage.getItem(key)</span></div><div class="row"><span class="num">9</span><span class="txt">      return saved === null ? initialValue : JSON.parse(saved)</span></div><div class="row"><span class="num">10</span><span class="txt">    } catch {</span></div><div class="row"><span class="num">11</span><span class="txt">      return initialValue // corrupted or blocked storage</span></div><div class="row"><span class="num">12</span><span class="txt">    }</span></div><div class="row"><span class="num">13</span><span class="txt">  })</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 7–13</p><p>Reads the saved text. If nothing was saved, use the starting value; otherwise <code>JSON.parse</code> turns the text back into an array or object. <code>try/catch</code> covers damaged or blocked storage.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-uselocalstorage-js-14">
+<div class="code"><div class="row"><span class="num">14</span><span class="txt"> </span></div><div class="row"><span class="num">15</span><span class="txt">  // Write back whenever the value (or the key) changes</span></div><div class="row"><span class="num">16</span><span class="txt">  useEffect(() =&gt; {</span></div><div class="row"><span class="num">17</span><span class="txt">    try {</span></div><div class="row"><span class="num">18</span><span class="txt">      localStorage.setItem(key, JSON.stringify(value))</span></div><div class="row"><span class="num">19</span><span class="txt">    } catch {</span></div><div class="row"><span class="num">20</span><span class="txt">      // Storage is full or blocked: the app keeps working in memory</span></div><div class="row"><span class="num">21</span><span class="txt">    }</span></div><div class="row"><span class="num">22</span><span class="txt">  }, [key, value])</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 14–22</p><p><strong>useEffect, dependencies <code>[key, value]</code>.</strong> Every time the value changes it is written back as text with <code>JSON.stringify</code>. Without <code>value</code> in the array, changes would never be saved.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-uselocalstorage-js-23">
+<div class="code"><div class="row"><span class="num">23</span><span class="txt"> </span></div><div class="row"><span class="num">24</span><span class="txt">  return [value, setValue]</span></div><div class="row"><span class="num">25</span><span class="txt">}</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 23–25</p><p>Returns the same pair shape as <code>useState</code>, so it is used the same way.</p></div>
+</div>
+</section>
+<section id="src-hooks-useapplications-js" class="mt-8 overflow-hidden rounded-xl border border-slate-300">
+<header class="bg-teal-800 px-4 py-3 text-white"><h2 class="font-mono text-lg font-bold">src/hooks/useApplications.js</h2><p class="text-sm text-teal-50">Custom hook 2: the easy way to read the applications Context.</p></header>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-useapplications-js-1">
+<div class="code"><div class="row"><span class="num">1</span><span class="txt">import { useContext } from 'react'</span></div><div class="row"><span class="num">2</span><span class="txt">import { ApplicationsContext } from '../context/ApplicationsContext.js'</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 1–2</p><p>Imports <code>useContext</code> and the Context object.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-useapplications-js-3">
+<div class="code"><div class="row"><span class="num">3</span><span class="txt"> </span></div><div class="row"><span class="num">4</span><span class="txt">export function useApplications() {</span></div><div class="row"><span class="num">5</span><span class="txt">  const value = useContext(ApplicationsContext)</span></div><div class="row"><span class="num">6</span><span class="txt">  if (!value) {</span></div><div class="row"><span class="num">7</span><span class="txt">    throw new Error('useApplications must be used inside &lt;ApplicationsProvider&gt;')</span></div><div class="row"><span class="num">8</span><span class="txt">  }</span></div><div class="row"><span class="num">9</span><span class="txt">  return value</span></div><div class="row"><span class="num">10</span><span class="txt">}</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 3–10</p><p>Reads the Context and returns it. If a component is used outside the provider, it throws a helpful error instead of failing silently. <strong>Why a hook:</strong> pages write one line, <code>useApplications()</code>, and do not need to import the Context.</p></div>
+</div>
+</section>
+<section id="src-hooks-useauth-js" class="mt-8 overflow-hidden rounded-xl border border-slate-300">
+<header class="bg-teal-800 px-4 py-3 text-white"><h2 class="font-mono text-lg font-bold">src/hooks/useAuth.js</h2><p class="text-sm text-teal-50">Custom hook 3: the easy way to read the login Context.</p></header>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-useauth-js-1">
+<div class="code"><div class="row"><span class="num">1</span><span class="txt">import { useContext } from 'react'</span></div><div class="row"><span class="num">2</span><span class="txt">import { AuthContext } from '../context/AuthContext.js'</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 1–2</p><p>Imports <code>useContext</code> and the Context object.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-useauth-js-3">
+<div class="code"><div class="row"><span class="num">3</span><span class="txt"> </span></div><div class="row"><span class="num">4</span><span class="txt">export function useAuth() {</span></div><div class="row"><span class="num">5</span><span class="txt">  const value = useContext(AuthContext)</span></div><div class="row"><span class="num">6</span><span class="txt">  if (!value) {</span></div><div class="row"><span class="num">7</span><span class="txt">    throw new Error('useAuth must be used inside &lt;AuthProvider&gt;')</span></div><div class="row"><span class="num">8</span><span class="txt">  }</span></div><div class="row"><span class="num">9</span><span class="txt">  return value</span></div><div class="row"><span class="num">10</span><span class="txt">}</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 3–10</p><p>Same pattern: read <code>user</code>, <code>login</code>, <code>logout</code>, or throw if the provider is missing.</p></div>
+</div>
+</section>
+<section id="src-hooks-usetheme-js" class="mt-8 overflow-hidden rounded-xl border border-slate-300">
+<header class="bg-teal-800 px-4 py-3 text-white"><h2 class="font-mono text-lg font-bold">src/hooks/useTheme.js</h2><p class="text-sm text-teal-50">Custom hook 4: the easy way to read the theme Context.</p></header>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-usetheme-js-1">
+<div class="code"><div class="row"><span class="num">1</span><span class="txt">import { useContext } from 'react'</span></div><div class="row"><span class="num">2</span><span class="txt">import { ThemeContext } from '../context/ThemeContext.js'</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 1–2</p><p>Imports <code>useContext</code> and the Context object.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-usetheme-js-3">
+<div class="code"><div class="row"><span class="num">3</span><span class="txt"> </span></div><div class="row"><span class="num">4</span><span class="txt">export function useTheme() {</span></div><div class="row"><span class="num">5</span><span class="txt">  const value = useContext(ThemeContext)</span></div><div class="row"><span class="num">6</span><span class="txt">  if (!value) {</span></div><div class="row"><span class="num">7</span><span class="txt">    throw new Error('useTheme must be used inside &lt;ThemeProvider&gt;')</span></div><div class="row"><span class="num">8</span><span class="txt">  }</span></div><div class="row"><span class="num">9</span><span class="txt">  return value</span></div><div class="row"><span class="num">10</span><span class="txt">}</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 3–10</p><p>Same pattern for <code>theme</code> and <code>toggleTheme</code>.</p></div>
+</div>
+</section>
+<section id="src-hooks-usejobs-js" class="mt-8 overflow-hidden rounded-xl border border-slate-300">
+<header class="bg-teal-800 px-4 py-3 text-white"><h2 class="font-mono text-lg font-bold">src/hooks/useJobs.js</h2><p class="text-sm text-teal-50">Custom hook 5: fetches the live jobs and reports loading, error and data.</p></header>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-usejobs-js-1">
+<div class="code"><div class="row"><span class="num">1</span><span class="txt">import { useEffect, useState } from 'react'</span></div><div class="row"><span class="num">2</span><span class="txt">import { fetchJobs, readJobCache } from '../utils/jobsApi.js'</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 1–2</p><p>Imports the React hooks and the two API helpers.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-usejobs-js-3">
+<div class="code"><div class="row"><span class="num">3</span><span class="txt"> </span></div><div class="row"><span class="num">4</span><span class="txt">// Loading, error and data for the job listings. Used by Home and Explore Jobs.</span></div><div class="row"><span class="num">5</span><span class="txt">export function useJobs() {</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 3–5</p><p>Used by the Home and Explore pages, so the fetching logic is written once.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-usejobs-js-6">
+<div class="code"><div class="row"><span class="num">6</span><span class="txt">  const [state, setState] = useState(() =&gt; {</span></div><div class="row"><span class="num">7</span><span class="txt">    const cache = readJobCache()</span></div><div class="row"><span class="num">8</span><span class="txt">    return cache?.isFresh</span></div><div class="row"><span class="num">9</span><span class="txt">      ? { jobs: cache.jobs, loading: false, error: '' }</span></div><div class="row"><span class="num">10</span><span class="txt">      : { jobs: [], loading: true, error: '' }</span></div><div class="row"><span class="num">11</span><span class="txt">  })</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 6–11</p><p><strong>One state object</strong> <code>{ jobs, loading, error }</code>, so the three change together. The starting function checks the cache: if it is fresh, jobs show immediately with no loading screen.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-usejobs-js-12">
+<div class="code"><div class="row"><span class="num">12</span><span class="txt">  // Changing this number runs the effect again (the &quot;Try again&quot; button)</span></div><div class="row"><span class="num">13</span><span class="txt">  const [attempt, setAttempt] = useState(0)</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 12–13</p><p><code>attempt</code> is a counter. Raising it makes the effect run again; this powers the <strong>Try again</strong> button.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-usejobs-js-14">
+<div class="code"><div class="row"><span class="num">14</span><span class="txt"> </span></div><div class="row"><span class="num">15</span><span class="txt">  useEffect(() =&gt; {</span></div><div class="row"><span class="num">16</span><span class="txt">    // These free APIs ask for few requests, so use the cache if we can</span></div><div class="row"><span class="num">17</span><span class="txt">    if (attempt === 0 &amp;&amp; readJobCache()?.isFresh) return // &quot;Try again&quot; always fetches</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 14–17</p><p><strong>useEffect starts.</strong> If this is the first attempt and the cache is fresh, do nothing: no network request is needed.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-usejobs-js-18">
+<div class="code"><div class="row"><span class="num">18</span><span class="txt"> </span></div><div class="row"><span class="num">19</span><span class="txt">    const controller = new AbortController()</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 18–19</p><p><code>AbortController</code> can cancel a request that is still running.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-usejobs-js-20">
+<div class="code"><div class="row"><span class="num">20</span><span class="txt"> </span></div><div class="row"><span class="num">21</span><span class="txt">    fetchJobs(controller.signal)</span></div><div class="row"><span class="num">22</span><span class="txt">      .then(({ jobs, failed }) =&gt; {</span></div><div class="row"><span class="num">23</span><span class="txt">        const error = failed.length ? `Could not reach ${failed.join(' and ')}. Showing the rest.` : ''</span></div><div class="row"><span class="num">24</span><span class="txt">        setState({ jobs, loading: false, error })</span></div><div class="row"><span class="num">25</span><span class="txt">      })</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 20–25</p><p>Calls <code>fetchJobs</code>. On success it stores the jobs. If one source failed, it also sets a warning and still shows the others.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-usejobs-js-26">
+<div class="code"><div class="row"><span class="num">26</span><span class="txt">      .catch((error) =&gt; {</span></div><div class="row"><span class="num">27</span><span class="txt">        if (error.name === 'AbortError') return // the page was closed</span></div><div class="row"><span class="num">28</span><span class="txt">        setState({</span></div><div class="row"><span class="num">29</span><span class="txt">          jobs: readJobCache()?.jobs ?? [], // older listings beat none</span></div><div class="row"><span class="num">30</span><span class="txt">          loading: false,</span></div><div class="row"><span class="num">31</span><span class="txt">          error: 'Could not load live jobs. Check your connection and try again.',</span></div><div class="row"><span class="num">32</span><span class="txt">        })</span></div><div class="row"><span class="num">33</span><span class="txt">      })</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 26–33</p><p>On failure. An abort is ignored, because it means the page was closed. Any other error shows a message and falls back to older cached jobs.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-usejobs-js-34">
+<div class="code"><div class="row"><span class="num">34</span><span class="txt"> </span></div><div class="row"><span class="num">35</span><span class="txt">    return () =&gt; controller.abort()</span></div><div class="row"><span class="num">36</span><span class="txt">  }, [attempt])</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 34–36</p><p><strong>Cleanup and dependency <code>[attempt]</code>.</strong> The cleanup cancels the request when the component leaves. The effect runs on mount and whenever <code>attempt</code> changes. Without the array it would fetch after every render, in a loop.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-usejobs-js-37">
+<div class="code"><div class="row"><span class="num">37</span><span class="txt"> </span></div><div class="row"><span class="num">38</span><span class="txt">  function retry() {</span></div><div class="row"><span class="num">39</span><span class="txt">    setState({ jobs: [], loading: true, error: '' })</span></div><div class="row"><span class="num">40</span><span class="txt">    setAttempt((count) =&gt; count + 1)</span></div><div class="row"><span class="num">41</span><span class="txt">  }</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 37–41</p><p><code>retry</code> shows the loading state again and raises the counter.</p></div>
+</div>
+<div class="block grid border-t border-slate-200 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" id="src-hooks-usejobs-js-42">
+<div class="code"><div class="row"><span class="num">42</span><span class="txt"> </span></div><div class="row"><span class="num">43</span><span class="txt">  return { ...state, retry }</span></div><div class="row"><span class="num">44</span><span class="txt">}</span></div></div>
+<div class="bg-white p-4 text-[15px]"><p class="mb-1 text-xs font-bold text-amber-700">Lines 42–44</p><p>Returns the state values plus <code>retry</code>.</p></div>
+</div>
+</section>
+  </main>
+</div>
+</body>
+</html>
