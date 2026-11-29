@@ -32,6 +32,8 @@ All personal data stays in the browser (localStorage). There is no backend.
 
 ![Dashboard](docs/screenshots/dashboard.jpg)
 
+![Applications](docs/screenshots/applications.jpg)
+
 ![Footer](docs/screenshots/footer.jpg)
 
 ## Tech stack
