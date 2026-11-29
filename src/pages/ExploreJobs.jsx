@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import Button from '../components/Button.jsx'
+import CategoryChips from '../components/CategoryChips.jsx'
 import JobFilters from '../components/JobFilters.jsx'
 import JobList from '../components/JobList.jsx'
 import PageHeader from '../components/PageHeader.jsx'
@@ -26,12 +27,20 @@ export default function ExploreJobs() {
     return counts
   }, [jobs])
 
+  // Offer only the roles that exist in the chosen category
+  const roles = useMemo(() => {
+    const inCategory = jobs.filter((job) => !filters.category || job.category === filters.category)
+    return [...new Set(inCategory.map((job) => job.role))].sort()
+  }, [jobs, filters.category])
+
   function changeFilter(key, value) {
     setParams(
       (current) => {
         const next = new URLSearchParams(current)
         if (value && value !== noJobFilters[key]) next.set(key, value)
         else next.delete(key)
+        // A role from the old category may not exist in the new one
+        if (key === 'category') next.delete('role')
         return next
       },
       { replace: true },
@@ -55,24 +64,31 @@ export default function ExploreJobs() {
 
       <JobFilters
         filters={filters}
-        categoryCounts={categoryCounts}
+        roles={roles}
         onChange={changeFilter}
         onClear={clearFilters}
       />
 
+      <CategoryChips
+        selected={filters.category}
+        counts={categoryCounts}
+        total={jobs.length}
+        onSelect={(value) => changeFilter('category', value)}
+      />
+
       {!loading && (
-        <p aria-live="polite" className="my-4 text-sm text-stone-500 dark:text-stone-400">
+        <p aria-live="polite" className="mt-8 mb-5 text-sm text-stone-500 dark:text-stone-400">
           <strong className="text-stone-900 dark:text-white">{matches.length}</strong> jobs found
           {matches.length > shown.length && `, showing ${shown.length}`}
         </p>
       )}
 
-      <div className={loading ? 'mt-4' : ''}>
+      <div className={loading ? 'mt-8' : ''}>
         <JobList jobs={shown} loading={loading} error={error} onRetry={retry} />
       </div>
 
       {matches.length > shown.length && (
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="mt-12 mb-6 flex flex-wrap justify-center gap-4">
           <Button size="lg" onClick={() => setLimit((count) => count + PAGE)}>
             Load more jobs
           </Button>

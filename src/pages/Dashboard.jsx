@@ -67,8 +67,28 @@ export default function Dashboard() {
             </div>
           </section>
 
-          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
-            <section aria-labelledby="recent">
+          {/* Phones show these in this order; large screens place them in two columns */}
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.6fr_1fr] lg:grid-rows-[auto_1fr]">
+            <section aria-labelledby="rate" className="lg:col-start-2 lg:row-start-2">
+              <h2 id="rate" className="mb-2 font-semibold">
+                Response rate
+              </h2>
+              <Card className="p-4">
+                <p className="text-3xl font-semibold tabular-nums">{responseRate}%</p>
+                <div className="mt-3 h-2 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800">
+                  <div
+                    className="h-full rounded-full bg-brand-600 dark:bg-brand-300"
+                    style={{ width: `${responseRate}%` }}
+                  />
+                </div>
+                <p className="mt-3 text-sm text-stone-500 dark:text-stone-400">
+                  {responded} of {submitted} submitted applications got a reply. Saved jobs are not
+                  counted.
+                </p>
+              </Card>
+            </section>
+
+            <section aria-labelledby="recent" className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
               <h2 id="recent" className="mb-2 font-semibold">
                 Recently added
               </h2>
@@ -87,61 +107,40 @@ export default function Dashboard() {
               </Card>
             </section>
 
-            <div className="space-y-6">
-              <section aria-labelledby="interviews">
-                <h2 id="interviews" className="mb-2 font-semibold">
-                  Upcoming interviews
-                </h2>
-                <Card className="space-y-3 p-4">
-                  {upcoming.length === 0 ? (
-                    <p className="text-sm text-stone-500 dark:text-stone-400">
-                      None scheduled. Set an application to Interview and give it a date.
-                    </p>
-                  ) : (
-                    <ul className="space-y-3">
-                      {upcoming.map((item) => (
-                        <li key={item.id}>
-                          <Link to={`/applications/${item.id}`} className="block hover:underline">
-                            <span className="block font-medium">{formatDate(item.interviewDate)}</span>
-                            <span className="block truncate text-sm text-stone-500 dark:text-stone-400">
-                              {item.company} · {item.role}
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {needsDate.map((item) => (
-                    <Link
-                      key={item.id}
-                      to={`/applications/${item.id}/edit`}
-                      className={`block ${linkClass}`}
-                    >
-                      Add an interview date for {item.company}
-                    </Link>
-                  ))}
-                </Card>
-              </section>
-
-              <section aria-labelledby="rate">
-                <h2 id="rate" className="mb-2 font-semibold">
-                  Response rate
-                </h2>
-                <Card className="p-4">
-                  <p className="text-3xl font-semibold tabular-nums">{responseRate}%</p>
-                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800">
-                    <div
-                      className="h-full rounded-full bg-brand-600 dark:bg-brand-300"
-                      style={{ width: `${responseRate}%` }}
-                    />
-                  </div>
-                  <p className="mt-3 text-sm text-stone-500 dark:text-stone-400">
-                    {responded} of {submitted} submitted applications got a reply. Saved jobs are not
-                    counted.
+            <section aria-labelledby="interviews" className="lg:col-start-2 lg:row-start-1">
+              <h2 id="interviews" className="mb-2 font-semibold">
+                Upcoming interviews
+              </h2>
+              <Card className="space-y-3 p-4">
+                {upcoming.length === 0 ? (
+                  <p className="text-sm text-stone-500 dark:text-stone-400">
+                    None scheduled. Set an application to Interview and give it a date.
                   </p>
-                </Card>
-              </section>
-            </div>
+                ) : (
+                  <ul className="space-y-3">
+                    {upcoming.map((item) => (
+                      <li key={item.id}>
+                        <Link to={`/applications/${item.id}`} className="block hover:underline">
+                          <span className="block font-medium">{formatDate(item.interviewDate)}</span>
+                          <span className="block truncate text-sm text-stone-500 dark:text-stone-400">
+                            {item.company} · {item.role}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {needsDate.map((item) => (
+                  <Link
+                    key={item.id}
+                    to={`/applications/${item.id}/edit`}
+                    className={`block ${linkClass}`}
+                  >
+                    Add an interview date for {item.company}
+                  </Link>
+                ))}
+              </Card>
+            </section>
           </div>
         </div>
       )}

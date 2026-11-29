@@ -105,9 +105,10 @@ export default function Footer() {
         {/* Oversized wordmark that runs off the bottom edge */}
         <p
           aria-hidden="true"
-          className="mt-6 -mb-[0.22em] bg-linear-to-r from-lime-400 via-accent-500 to-brand-500 bg-clip-text text-center text-[clamp(3rem,15.5vw,11.5rem)] leading-none font-bold tracking-tighter whitespace-nowrap text-transparent select-none"
+          className="mt-6 -mb-[0.22em] flex justify-center gap-[0.28em] bg-linear-to-r from-orange-500 via-amber-400 to-yellow-300 bg-clip-text text-[clamp(2.25rem,12.5vw,9.5rem)] leading-none font-extrabold tracking-[0.04em] whitespace-nowrap text-transparent select-none"
         >
-          JobTracker
+          <span>Job</span>
+          <span>Tracker</span>
         </p>
       </div>
     </footer>

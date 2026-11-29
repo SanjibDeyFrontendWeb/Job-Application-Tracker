@@ -25,6 +25,14 @@ export default function JobCard({ job, action }) {
       <h3 className="mt-4 line-clamp-2 text-lg leading-snug font-semibold break-words group-hover:text-brand-700 dark:group-hover:text-brand-300">
         {job.title}
       </h3>
+      {job.role !== 'Other role' && (
+        <p className="mt-2">
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-brand-100 px-2.5 py-1 text-xs font-bold text-brand-700 dark:bg-brand-900 dark:text-brand-100">
+            <Icon name="bolt" className="size-3.5" />
+            {job.role}
+          </span>
+        </p>
+      )}
 
       <ul className="mt-3 space-y-1.5 text-sm text-stone-600 dark:text-stone-300">
         <li className="flex items-center gap-2">

@@ -52,9 +52,16 @@ export default function Navbar({ userName, onLogout, theme, onToggleTheme }) {
               <span className="hidden max-w-32 truncate px-2 text-sm text-stone-500 sm:inline dark:text-stone-400">
                 {userName}
               </span>
-              <Button variant="secondary" size="sm" onClick={onLogout}>
+              <button
+                type="button"
+                onClick={onLogout}
+                className="group inline-flex h-9 cursor-pointer items-center gap-2 rounded-full bg-linear-to-r from-orange-500 to-amber-400 py-1 pr-1 pl-4 text-sm font-bold text-ink shadow-sm transition hover:shadow-lg hover:shadow-orange-500/30 active:scale-[0.97]"
+              >
                 Log out
-              </Button>
+                <span className="grid size-7 place-items-center rounded-full bg-white">
+                  <Icon name="logout" className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
+                </span>
+              </button>
             </>
           ) : (
             <Button to="/login" size="sm">

@@ -1,4 +1,4 @@
-import { CATEGORIES, LEVELS, REGIONS, TYPES } from '../utils/classifyJob.js'
+import { LEVELS, REGIONS, TYPES } from '../utils/classifyJob.js'
 import Card from './Card.jsx'
 import FormInput from './FormInput.jsx'
 import Icon from './Icon.jsx'
@@ -14,7 +14,7 @@ const postedOptions = [
 const withAny = (label, values) => [['', label], ...values.map((value) => [value, value])]
 
 // The top filter panel. It only shows values and reports changes.
-export default function JobFilters({ filters, categoryCounts, onChange, onClear }) {
+export default function JobFilters({ filters, roles, onChange, onClear }) {
   const select = (key, label, options) => (
     <FormInput
       label={label}
@@ -34,6 +34,7 @@ export default function JobFilters({ filters, categoryCounts, onChange, onClear 
   const active = [
     ['q', filters.q && `“${filters.q}”`],
     ['category', filters.category],
+    ['role', filters.role],
     ['type', filters.type],
     ['level', filters.level],
     ['region', filters.region],
@@ -51,7 +52,7 @@ export default function JobFilters({ filters, categoryCounts, onChange, onClear 
       />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
-        {select('category', 'Category', withAny('All categories', CATEGORIES))}
+        {select('role', 'Job role', withAny('All roles', roles))}
         {select('type', 'Job type', withAny('Any type', TYPES))}
         {select('level', 'Experience', withAny('Any level', LEVELS))}
         {select('region', 'Region', withAny('Any region', REGIONS))}
@@ -79,24 +80,6 @@ export default function JobFilters({ filters, categoryCounts, onChange, onClear 
             <option value="salary">Highest salary (USD)</option>
           </select>
         </label>
-      </div>
-
-      <div className="flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0" role="group" aria-label="Quick categories">
-        {CATEGORIES.map((name) => (
-          <button
-            key={name}
-            type="button"
-            aria-pressed={filters.category === name}
-            onClick={() => onChange('category', filters.category === name ? '' : name)}
-            className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
-              filters.category === name
-                ? 'border-brand-700 bg-brand-700 text-white'
-                : 'border-stone-200 hover:border-brand-500 hover:text-brand-700 dark:border-stone-700 dark:hover:text-brand-300'
-            }`}
-          >
-            {name} <span className="opacity-60">{categoryCounts[name] ?? 0}</span>
-          </button>
-        ))}
       </div>
 
       {active.length > 0 && (

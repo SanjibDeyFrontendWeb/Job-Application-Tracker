@@ -28,6 +28,7 @@ const paths = {
   play: 'M8 5l11 7-11 7z',
   pause: 'M8 5v14M16 5v14',
   up: 'M12 19V5M6 11l6-6 6 6',
+  logout: 'M14 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 8l-4 4 4 4M6 12h10',
 }
 
 export default function Icon({ name, className = 'size-4' }) {

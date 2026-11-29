@@ -1,5 +1,5 @@
 // Three free, keyless remote-job feeds. Each one is converted to the same shape.
-import { categorize, getLevel, getRegions, getType } from './classifyJob.js'
+import { categorize, getLevel, getRegions, getRole, getType } from './classifyJob.js'
 
 // Feeds send text like "R&amp;D". DOMParser decodes it without running anything.
 const decode = (text) =>
@@ -28,6 +28,7 @@ function makeJob({ source, id, title, company, logo, category, type, level, loca
     company: decode(company) || 'Unknown company',
     logo: logo || '',
     category: categorize(decode(category), cleanTitle),
+    role: getRole(cleanTitle),
     type: getType(type),
     level: getLevel(level, cleanTitle),
     location: place || 'Remote',

@@ -1,6 +1,6 @@
 import { sources } from './jobSources.js'
 
-const CACHE_KEY = 'job-tracker:jobs-v2'
+const CACHE_KEY = 'job-tracker:jobs-v3'
 const FRESH_FOR = 6 * 60 * 60 * 1000 // 6 hours
 const RETRY_AFTER = 30 * 60 * 1000 // when a source failed, try again sooner
 
@@ -28,7 +28,9 @@ export async function fetchJobs(signal) {
   try {
     const expiresAt = Date.now() + (failed.length ? RETRY_AFTER : FRESH_FOR)
     localStorage.setItem(CACHE_KEY, JSON.stringify({ expiresAt, jobs }))
-    localStorage.removeItem('job-tracker:jobs') // cache from an older version
+    // Caches from older versions
+    localStorage.removeItem('job-tracker:jobs')
+    localStorage.removeItem('job-tracker:jobs-v2')
   } catch {
     // No room to cache: still return the jobs
   }

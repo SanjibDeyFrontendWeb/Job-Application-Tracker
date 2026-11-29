@@ -3,6 +3,7 @@
 export const noJobFilters = {
   q: '',
   category: '',
+  role: '',
   type: '',
   level: '',
   region: '',
@@ -14,15 +15,16 @@ export const noJobFilters = {
 const DAY = 24 * 60 * 60 * 1000
 
 export function filterJobs(jobs, filters, now = Date.now()) {
-  const { q, category, type, level, region, posted, salary, sort } = { ...noJobFilters, ...filters }
+  const { q, category, role, type, level, region, posted, salary, sort } = { ...noJobFilters, ...filters }
   const words = q.trim().toLowerCase().split(/\s+/)
 
   const result = jobs.filter((job) => {
     // Every word typed must appear somewhere in the job
-    const text = `${job.title} ${job.company} ${job.category} ${job.location}`.toLowerCase()
+    const text = `${job.title} ${job.company} ${job.category} ${job.role} ${job.location}`.toLowerCase()
     return (
       words.every((word) => text.includes(word)) &&
       (!category || job.category === category) &&
+      (!role || job.role === role) &&
       (!type || job.type === type) &&
       (!level || job.level === level) &&
       // A "Worldwide" job can be done from any region

@@ -17,7 +17,9 @@ All personal data stays in the browser (localStorage). There is no backend.
 - Detail page with a dated notes timeline
 - Dashboard: counts per status, upcoming interviews, response rate
 - Explore Jobs: 300+ live remote listings from [Jobicy](https://jobicy.com), [Remote OK](https://remoteok.com) and [Remotive](https://remotive.com), with "Save", loading skeletons and error retry
-- Job filters: search, category, type, experience, region, date posted, salary listed and sorting
+- Job filters: search, job role, type, experience, region, date posted, salary listed and sorting
+- Category row with counts (including Information Technology), and a job role tag on each card
+- Applications shown as a card grid
 - Dark mode, empty states, mobile and desktop layouts
 
 ## Screenshots
@@ -72,7 +74,7 @@ BrowserRouter
                      │  └─ ConfirmDialog ─ Modal
                      ├─ ApplicationEditor ─ ApplicationForm ─ FormInput, Button
                      ├─ ApplicationDetail ─ Badge, StatusSelect, NotesTimeline, ConfirmDialog
-                     └─ ExploreJobs ─ JobFilters (SearchInput, FormInput), JobList
+                     └─ ExploreJobs ─ JobFilters (SearchInput, FormInput), CategoryChips, JobList
 
 JobList ─ JobCard (CompanyAvatar), SaveJobButton, Skeleton, EmptyState
 ```
@@ -111,6 +113,6 @@ Other commands: `npm run build`, `npm run lint`.
 ## Notes
 
 - Job data comes from the free feeds of Jobicy, Remote OK and Remotive. Each card links back to its source, as their terms ask. Results are cached for 6 hours.
-- Category, experience and region are worked out from each listing's text, so a few may be grouped wrongly.
+- Category, job role, experience and region are worked out from each listing's text, so a few may be grouped wrongly.
 - Photos are from [Unsplash](https://unsplash.com/license).
 - Data is per browser. Clearing site data removes it.
