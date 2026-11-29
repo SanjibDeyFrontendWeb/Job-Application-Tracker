@@ -54,7 +54,7 @@ export default function Dashboard() {
             ))}
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Card>
               <h2 className="text-lg font-bold">Response rate</h2>
               <p className="mt-3 text-5xl font-extrabold">{responseRate}%</p>

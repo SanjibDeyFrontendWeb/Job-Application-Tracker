@@ -9,7 +9,7 @@ const privateLinks = [
 ]
 
 function linkClass({ isActive }) {
-  const base = 'rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors'
+  const base = 'rounded-lg px-2 py-2 text-sm sm:px-3 font-medium whitespace-nowrap transition-colors'
   return isActive
     ? `${base} bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300`
     : `${base} text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800`

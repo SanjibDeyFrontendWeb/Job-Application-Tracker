@@ -4,7 +4,7 @@ import EmptyState from './EmptyState.jsx'
 import JobCard from './JobCard.jsx'
 import Skeleton from './Skeleton.jsx'
 
-const gridClass = 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3'
+const gridClass = 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'
 
 function JobSkeleton() {
   return (

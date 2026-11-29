@@ -24,7 +24,7 @@ export default function Home() {
           Browse remote openings, save the ones you like and follow each one from applied to offer.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button to={user ? '/dashboard' : '/login'} variant="secondary" size="lg" className="text-slate-900 dark:text-white">
+          <Button to={user ? '/dashboard' : '/login'} variant="light" size="lg">
             {user ? 'Open my dashboard' : 'Start tracking'}
           </Button>
           <a href="#latest-jobs" className="rounded-lg px-5 py-3 font-medium underline-offset-4 hover:underline">
