@@ -12,7 +12,7 @@ export default function CompanyAvatar({ name, logo }) {
         loading="lazy"
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className="size-11 shrink-0 rounded-xl border border-slate-200 bg-white object-contain dark:border-slate-700"
+        className="size-10 shrink-0 rounded-md border border-stone-200 bg-white object-contain dark:border-stone-700"
       />
     )
   }
@@ -20,7 +20,7 @@ export default function CompanyAvatar({ name, logo }) {
   return (
     <span
       aria-hidden="true"
-      className="grid size-11 shrink-0 place-items-center rounded-xl bg-indigo-100 text-lg font-bold text-indigo-700 uppercase dark:bg-indigo-500/20 dark:text-indigo-300"
+      className="grid size-10 shrink-0 place-items-center rounded-md bg-stone-200 font-semibold text-stone-600 uppercase dark:bg-stone-800 dark:text-stone-300"
     >
       {name.charAt(0)}
     </span>

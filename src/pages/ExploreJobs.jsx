@@ -1,53 +1,32 @@
 import { useMemo, useState } from 'react'
-import Button from '../components/Button.jsx'
 import FormInput from '../components/FormInput.jsx'
-import JobGrid from '../components/JobGrid.jsx'
+import JobList from '../components/JobList.jsx'
 import PageHeader from '../components/PageHeader.jsx'
-import { useApplications } from '../hooks/useApplications.js'
+import SearchInput from '../components/SearchInput.jsx'
 import { useJobs } from '../hooks/useJobs.js'
-import { emptyApplication } from '../utils/applications.js'
+import { filterJobs } from '../utils/filterJobs.js'
 
 export default function ExploreJobs() {
   const { jobs, loading, error, retry } = useJobs()
-  const { applications, addApplication } = useApplications()
-  const [search, setSearch] = useState('')
+  const [query, setQuery] = useState('')
   const [category, setCategory] = useState('All')
 
   const categories = useMemo(() => [...new Set(jobs.map((job) => job.category))].sort(), [jobs])
-
-  const query = search.trim().toLowerCase()
-  const visible = jobs.filter(
-    (job) =>
-      (category === 'All' || job.category === category) &&
-      `${job.title} ${job.company}`.toLowerCase().includes(query),
-  )
-
-  const savedIds = new Set(applications.map((item) => item.sourceId))
-
-  function saveJob(job) {
-    addApplication({
-      ...emptyApplication,
-      status: 'Saved',
-      company: job.company,
-      role: job.title,
-      jobUrl: job.url,
-      notes: [`Location: ${job.location}`, job.salary && `Listed salary: ${job.salary}`, 'Source: Remotive']
-        .filter(Boolean)
-        .join('\n'),
-      sourceId: job.id, // stops the same listing being saved twice
-    })
-  }
+  const matches = filterJobs(jobs, query, category)
 
   return (
     <>
-      <PageHeader title="Explore jobs" subtitle="Live remote listings from Remotive." />
+      <PageHeader
+        title="Explore jobs"
+        subtitle="Remote openings from Remotive. Save one and it appears in your applications."
+      />
 
-      <div className="mb-6 grid gap-3 sm:grid-cols-[2fr_1fr]">
-        <FormInput
-          label="Search title or company"
-          type="search"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
+      <div className="mb-3 grid grid-cols-1 items-end gap-3 sm:grid-cols-[1fr_16rem]">
+        <SearchInput
+          label="Search jobs"
+          placeholder="Search title, company or place"
+          value={query}
+          onChange={setQuery}
         />
         <FormInput
           label="Category"
@@ -62,23 +41,13 @@ export default function ExploreJobs() {
         </FormInput>
       </div>
 
-      <JobGrid
-        jobs={visible}
-        loading={loading}
-        error={error}
-        onRetry={retry}
-        renderAction={(job) =>
-          savedIds.has(job.id) ? (
-            <Button size="sm" variant="secondary" disabled>
-              Saved ✓
-            </Button>
-          ) : (
-            <Button size="sm" onClick={() => saveJob(job)}>
-              Save to tracker
-            </Button>
-          )
-        }
-      />
+      {!loading && (
+        <p aria-live="polite" className="mb-3 text-sm text-stone-500 dark:text-stone-400">
+          {matches.length} of {jobs.length} openings
+        </p>
+      )}
+
+      <JobList jobs={matches} loading={loading} error={error} onRetry={retry} />
     </>
   )
 }

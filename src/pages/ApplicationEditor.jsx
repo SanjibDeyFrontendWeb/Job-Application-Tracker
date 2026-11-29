@@ -15,7 +15,7 @@ export default function ApplicationEditor() {
 
   if (id && !existing) {
     return (
-      <EmptyState icon="🤷" title="Application not found" message="It may have been deleted.">
+      <EmptyState title="Application not found" message="It may have been deleted.">
         <Button to="/applications">Back to applications</Button>
       </EmptyState>
     )

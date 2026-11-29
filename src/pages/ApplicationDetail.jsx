@@ -5,6 +5,7 @@ import Button from '../components/Button.jsx'
 import Card from '../components/Card.jsx'
 import ConfirmDialog from '../components/ConfirmDialog.jsx'
 import EmptyState from '../components/EmptyState.jsx'
+import Icon from '../components/Icon.jsx'
 import NotesTimeline from '../components/NotesTimeline.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import StatusSelect from '../components/StatusSelect.jsx'
@@ -20,7 +21,7 @@ export default function ApplicationDetail() {
 
   if (!application) {
     return (
-      <EmptyState icon="🤷" title="Application not found" message="It may have been deleted.">
+      <EmptyState title="Application not found" message="It may have been deleted.">
         <Button to="/applications">Back to applications</Button>
       </EmptyState>
     )
@@ -38,67 +39,81 @@ export default function ApplicationDetail() {
   ]
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <Link to="/applications" className="text-sm text-indigo-600 hover:underline dark:text-indigo-400">
+    <>
+      <Link
+        to="/applications"
+        className="mb-3 inline-block text-sm text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white"
+      >
         ← All applications
       </Link>
 
       <PageHeader title={application.role} subtitle={application.company}>
         <Button to={`/applications/${id}/edit`} variant="secondary">
-          Edit
+          <Icon name="pencil" /> Edit
         </Button>
-        <Button variant="danger" onClick={() => setConfirming(true)}>
-          Delete
+        <Button variant="ghost" onClick={() => setConfirming(true)}>
+          <Icon name="trash" /> Delete
         </Button>
       </PageHeader>
 
-      <Card>
-        <div className="flex flex-wrap items-center gap-3">
-          <Badge status={application.status} />
-          <StatusSelect
-            label="Change status"
-            value={application.status}
-            onChange={(status) => changeStatus(id, status)}
-          />
-        </div>
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_18rem]">
+        <section aria-labelledby="timeline" className="order-last lg:order-none">
+          <h2 id="timeline" className="mb-2 font-semibold">
+            Timeline
+          </h2>
+          <Card className="p-5">
+            <NotesTimeline
+              key={id}
+              notes={application.timeline}
+              onAdd={(note) => addNote(id, note)}
+              onDelete={(noteId) => deleteNote(id, noteId)}
+            />
+          </Card>
+        </section>
 
-        <dl className="mt-5 grid gap-4 sm:grid-cols-3">
-          {facts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="text-sm text-slate-500 dark:text-slate-400">{fact.label}</dt>
-              <dd className="font-medium">{fact.value}</dd>
+        <section aria-labelledby="details">
+          <h2 id="details" className="mb-2 font-semibold">
+            Details
+          </h2>
+          <Card className="space-y-4 p-5">
+            <div className="flex items-center justify-between gap-3">
+              <Badge status={application.status} />
+              <StatusSelect
+                label="Change status"
+                value={application.status}
+                onChange={(status) => changeStatus(id, status)}
+              />
             </div>
-          ))}
-        </dl>
 
-        {application.jobUrl && (
-          <a
-            href={application.jobUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-5 inline-block text-sm font-medium text-indigo-600 hover:underline dark:text-indigo-400"
-          >
-            Open job posting ↗
-          </a>
-        )}
+            <dl className="space-y-3 border-t border-stone-200 pt-4 dark:border-stone-800">
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt className="text-sm text-stone-500 dark:text-stone-400">{fact.label}</dt>
+                  <dd className="font-medium">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
 
-        {application.notes && (
-          <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
-            <h2 className="text-sm text-slate-500 dark:text-slate-400">Notes</h2>
-            <p className="mt-1 break-words whitespace-pre-wrap">{application.notes}</p>
-          </div>
-        )}
-      </Card>
+            {application.jobUrl && (
+              <a
+                href={application.jobUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 hover:underline dark:text-brand-300"
+              >
+                Open job posting <Icon name="external" />
+              </a>
+            )}
 
-      <Card>
-        <h2 className="mb-4 text-lg font-bold">Timeline</h2>
-        <NotesTimeline
-          key={id}
-          notes={application.timeline}
-          onAdd={(note) => addNote(id, note)}
-          onDelete={(noteId) => deleteNote(id, noteId)}
-        />
-      </Card>
+            {application.notes && (
+              <div className="border-t border-stone-200 pt-4 dark:border-stone-800">
+                <h3 className="text-sm text-stone-500 dark:text-stone-400">Notes</h3>
+                <p className="mt-1 text-sm break-words whitespace-pre-wrap">{application.notes}</p>
+              </div>
+            )}
+          </Card>
+        </section>
+      </div>
 
       <ConfirmDialog
         open={confirming}
@@ -107,6 +122,6 @@ export default function ApplicationDetail() {
         onConfirm={handleDelete}
         onCancel={() => setConfirming(false)}
       />
-    </div>
+    </>
   )
 }

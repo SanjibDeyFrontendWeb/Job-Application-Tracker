@@ -18,10 +18,10 @@ export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar userName={user} onLogout={logout} theme={theme} onToggleTheme={toggleTheme} />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
         <Outlet />
       </main>
-      <footer className="border-t border-slate-200 py-5 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+      <footer className="border-t border-stone-200 py-5 text-center text-sm text-stone-500 dark:border-stone-800 dark:text-stone-400">
         Your data stays in this browser. Job listings from{' '}
         <a href="https://remotive.com" target="_blank" rel="noreferrer" className="underline">
           Remotive
