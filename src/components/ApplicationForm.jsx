@@ -4,6 +4,19 @@ import Button from './Button.jsx'
 import Card from './Card.jsx'
 import FormInput from './FormInput.jsx'
 
+function Section({ title, hint, children }) {
+  return (
+    <fieldset className="p-5">
+      <legend className="sr-only">{title}</legend>
+      <div aria-hidden="true" className="mb-4">
+        <p className="font-semibold">{title}</p>
+        <p className="text-sm text-stone-500 dark:text-stone-400">{hint}</p>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">{children}</div>
+    </fieldset>
+  )
+}
+
 // The form owns what is being typed; the parent decides what saving means
 export default function ApplicationForm({ initialValues, submitLabel, onSubmit, onCancel }) {
   const [values, setValues] = useState(initialValues)
@@ -34,37 +47,41 @@ export default function ApplicationForm({ initialValues, submitLabel, onSubmit, 
 
   return (
     <Card>
-      <form onSubmit={handleSubmit} noValidate className="grid gap-4 sm:grid-cols-2">
-        <FormInput label="Company *" {...field('company')} />
-        <FormInput label="Role *" {...field('role')} />
+      <form onSubmit={handleSubmit} noValidate className="divide-y divide-stone-200 dark:divide-stone-800">
+        <Section title="The job" hint="Fields marked * are required.">
+          <FormInput label="Company *" {...field('company')} />
+          <FormInput label="Role *" {...field('role')} />
+          <FormInput label="Job link" type="url" placeholder="https://" className="sm:col-span-2" {...field('jobUrl')} />
+        </Section>
 
-        <FormInput label="Status" as="select" {...field('status')}>
-          {STATUSES.map((status) => (
-            <option key={status}>{status}</option>
-          ))}
-        </FormInput>
-        <FormInput
-          label={values.status === 'Saved' ? 'Applied date' : 'Applied date *'}
-          type="date"
-          {...field('appliedDate')}
-        />
-
-        <FormInput label="Interview date" type="date" {...field('interviewDate')} />
-        <FormInput label="Job link" type="url" placeholder="https://" {...field('jobUrl')} />
-
-        <div className="grid gap-4 sm:col-span-2 sm:grid-cols-3">
-          <FormInput label="Minimum salary" type="number" min="0" {...field('salaryMin')} />
-          <FormInput label="Maximum salary" type="number" min="0" {...field('salaryMax')} />
-          <FormInput label="Currency" as="select" {...field('currency')}>
-            {CURRENCIES.map((currency) => (
-              <option key={currency}>{currency}</option>
+        <Section title="Progress" hint="Choose Saved if you have not applied yet.">
+          <FormInput label="Status" as="select" {...field('status')}>
+            {STATUSES.map((status) => (
+              <option key={status}>{status}</option>
             ))}
           </FormInput>
-        </div>
+          <FormInput
+            label={values.status === 'Saved' ? 'Applied date' : 'Applied date *'}
+            type="date"
+            {...field('appliedDate')}
+          />
+          <FormInput label="Interview date" type="date" {...field('interviewDate')} />
+        </Section>
 
-        <FormInput label="Notes" as="textarea" rows={4} className="sm:col-span-2" {...field('notes')} />
+        <Section title="Salary and notes" hint="Optional.">
+          <div className="grid gap-4 sm:col-span-2 sm:grid-cols-3">
+            <FormInput label="Minimum salary" type="number" min="0" {...field('salaryMin')} />
+            <FormInput label="Maximum salary" type="number" min="0" {...field('salaryMax')} />
+            <FormInput label="Currency" as="select" {...field('currency')}>
+              {CURRENCIES.map((currency) => (
+                <option key={currency}>{currency}</option>
+              ))}
+            </FormInput>
+          </div>
+          <FormInput label="Notes" as="textarea" rows={4} className="sm:col-span-2" {...field('notes')} />
+        </Section>
 
-        <div className="flex justify-end gap-3 sm:col-span-2">
+        <div className="flex justify-end gap-3 p-5">
           <Button variant="secondary" onClick={onCancel}>
             Cancel
           </Button>

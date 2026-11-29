@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { formatDate, today } from '../utils/applications.js'
 import Button from './Button.jsx'
 import FormInput from './FormInput.jsx'
+import Icon from './Icon.jsx'
 
 export default function NotesTimeline({ notes, onAdd, onDelete }) {
   const [date, setDate] = useState(today)
@@ -24,7 +25,7 @@ export default function NotesTimeline({ notes, onAdd, onDelete }) {
 
   return (
     <>
-      <form onSubmit={handleSubmit} noValidate className="grid gap-3 sm:grid-cols-[10rem_1fr_auto] sm:items-start">
+      <form onSubmit={handleSubmit} noValidate className="grid gap-3 sm:grid-cols-[10rem_1fr]">
         <FormInput label="Date" type="date" value={date} onChange={(event) => setDate(event.target.value)} />
         <FormInput
           label="Note"
@@ -36,29 +37,29 @@ export default function NotesTimeline({ notes, onAdd, onDelete }) {
             setError('')
           }}
         />
-        <Button type="submit" className="sm:mt-6">
+        <Button type="submit" className="justify-self-end sm:col-span-2">
           Add note
         </Button>
       </form>
 
       {sorted.length === 0 ? (
-        <p className="mt-6 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-4 text-sm text-stone-500 dark:text-stone-400">
           No notes yet. Record calls, emails and interview rounds here.
         </p>
       ) : (
-        <ol className="mt-6 space-y-5 border-l-2 border-indigo-200 pl-5 dark:border-indigo-900">
+        <ol className="mt-6 space-y-5 border-l border-stone-300 pl-5 dark:border-stone-700">
           {sorted.map((note) => (
             <li key={note.id} className="relative">
-              <span className="absolute top-1.5 -left-[1.6875rem] size-3 rounded-full bg-indigo-600" />
+              <span className="absolute top-1.5 -left-[1.6rem] size-2.5 rounded-full bg-brand-600 dark:bg-brand-300" />
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <time dateTime={note.date} className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <time dateTime={note.date} className="text-xs font-semibold text-stone-500 dark:text-stone-400">
                     {formatDate(note.date)}
                   </time>
                   <p className="text-sm break-words">{note.text}</p>
                 </div>
                 <Button variant="ghost" size="sm" aria-label={`Delete note: ${note.text}`} onClick={() => onDelete(note.id)}>
-                  ✕
+                  <Icon name="close" />
                 </Button>
               </div>
             </li>
