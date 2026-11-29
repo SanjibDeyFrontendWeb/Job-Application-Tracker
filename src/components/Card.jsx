@@ -1,7 +1,7 @@
 export default function Card({ as: Tag = 'div', className = '', children }) {
   return (
     <Tag
-      className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 ${className}`}
+      className={`rounded-lg border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900 ${className}`}
     >
       {children}
     </Tag>
