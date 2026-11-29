@@ -1,22 +1,12 @@
+import { useLocalStorage } from '../hooks/useLocalStorage.js'
 import { AuthContext } from './AuthContext.js'
 
-const STORAGE_KEY = 'job-tracker:user'
-
+// Fake login: only a name is stored, in this browser. There is no password.
 export default function AuthProvider({ children }) {
-  // TODO 1: replace this line with useState.
-  // Its starting value is the name saved in localStorage under STORAGE_KEY,
-  // or null if nothing is saved. Pass useState a function, so localStorage
-  // is read only on the first render.
-  const user = null
+  const [user, setUser] = useLocalStorage('job-tracker:user', null)
 
-  function login(name) {
-    // TODO 2: save the name in state AND in localStorage.
-    console.log('login is not written yet:', name, STORAGE_KEY)
-  }
-
-  function logout() {
-    // TODO 3: clear the name from state AND from localStorage.
-  }
+  const login = (name) => setUser(name)
+  const logout = () => setUser(null)
 
   return <AuthContext value={{ user, login, logout }}>{children}</AuthContext>
 }
