@@ -4,7 +4,7 @@ A React app to manage a job hunt: save remote openings, record every application
 
 All personal data stays in the browser (localStorage). There is no backend.
 
-**Live link:** _to be added after the Vercel deployment_
+**Live link:** [hunt-jobs-app.vercel.app](https://hunt-jobs-app.vercel.app)
 
 ## Features
 
