@@ -1,7 +1,7 @@
 @import "@fontsource-variable/instrument-sans";
 @import "tailwindcss";
-/* The HTML/ folder holds study notes, not app screens: don't build styles for it */
-@source not "../HTML";
+/* public/guide holds study notes, not app screens: don't build styles for it */
+@source not "../public/guide";
 
 /* Dark mode follows the "dark" class on <html>, set by ThemeProvider */
 @custom-variant dark (&:where(.dark, .dark *));
