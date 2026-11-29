@@ -102,14 +102,27 @@ export default function Footer() {
           </button>
         </div>
 
-        {/* Oversized wordmark that runs off the bottom edge */}
-        <p
-          aria-hidden="true"
-          className="mt-6 -mb-[0.22em] flex justify-center gap-[0.28em] bg-linear-to-r from-orange-500 via-amber-400 to-yellow-300 bg-clip-text text-[clamp(2.25rem,12.5vw,9.5rem)] leading-none font-extrabold tracking-[0.04em] whitespace-nowrap text-transparent select-none"
-        >
-          <span>Job</span>
-          <span>Tracker</span>
-        </p>
+        {/* Oversized wordmark. SVG's textLength spreads the letters across the
+            full width of the container at every screen size. */}
+        <svg viewBox="0 0 1000 170" aria-hidden="true" className="mt-8 mb-6 block w-full select-none">
+          <defs>
+            <linearGradient id="footer-word" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stopColor="#ff6900" />
+              <stop offset="0.5" stopColor="#ffb900" />
+              <stop offset="1" stopColor="#ffdf20" />
+            </linearGradient>
+          </defs>
+          <text
+            x="4"
+            y="135"
+            textLength="992"
+            lengthAdjust="spacing"
+            fill="url(#footer-word)"
+            className="text-[150px] font-bold"
+          >
+            Job Tracker
+          </text>
+        </svg>
       </div>
     </footer>
   )
