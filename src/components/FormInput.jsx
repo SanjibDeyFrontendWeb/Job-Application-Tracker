@@ -4,10 +4,11 @@ const control =
   'w-full rounded-md border bg-white px-3 text-sm placeholder:text-stone-400 focus:border-brand-500 dark:bg-stone-950'
 
 // Label + control + error message. `as` can be "input", "select" or "textarea".
-export default function FormInput({ label, error, as: Tag = 'input', className = '', ...props }) {
+// `large` gives a taller field, used on the login page.
+export default function FormInput({ label, error, as: Tag = 'input', large = false, className = '', ...props }) {
   const id = useId()
   const border = error ? 'border-red-600' : 'border-stone-300 dark:border-stone-700'
-  const height = Tag === 'textarea' ? 'py-2' : 'h-10'
+  const height = Tag === 'textarea' ? 'py-2' : large ? 'h-12' : 'h-10'
 
   return (
     <div className={className}>

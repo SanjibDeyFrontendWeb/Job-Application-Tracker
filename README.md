@@ -66,7 +66,7 @@ BrowserRouter
                ├─ Footer ─ Logo
                └─ <Outlet />
                   ├─ Home ─ HeroSlider (HeroStats ─ CountUp), Categories, JobList, HowItWorks, Features, Faq, CallToAction (Reveal, Card)
-                  ├─ Login ─ Card, FormInput, Button
+                  ├─ Login ─ LoginPanel (Reveal), FormInput, Button
                   └─ ProtectedRoute
                      ├─ Dashboard ─ PageHeader, StatBox, Card, Badge, EmptyState
                      ├─ Applications
